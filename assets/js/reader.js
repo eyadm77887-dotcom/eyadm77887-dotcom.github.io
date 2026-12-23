@@ -79,7 +79,7 @@
       const base = page.getViewport({ scale: 1 });
       const s = scale === "fit" ? fitScale : scale;
       const vp = page.getViewport({ scale: s });
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       el.canvas.width = Math.floor(vp.width * dpr);
       el.canvas.height = Math.floor(vp.height * dpr);
       el.canvas.style.width = Math.floor(vp.width) + "px";
@@ -170,7 +170,10 @@
   function boot() {
     if (!window.pdfjsLib) return fail("تعذّر تحميل محرّك القراءة.", "يمكنك فتح ملف الكتاب مباشرة من الزر أعلى الصفحة.");
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/vendor/pdf.worker.min.js";
-    window.pdfjsLib.getDocument({ url: book.pdf }).promise.then(doc => {
+    window.pdfjsLib.getDocument({
+      url: book.pdf,
+      disableFontFace: true
+    }).promise.then(doc => {
       pdf = doc;
       return computeFit();
     }).then(f => {

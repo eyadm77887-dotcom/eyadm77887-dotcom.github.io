@@ -583,9 +583,19 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
   font-family: var(--font-lat); direction: ltr; font-size: .84rem; letter-spacing: .08em;
   color: var(--muted); min-width: 84px; text-align: center;
 }
-.reader-stage { position: relative; display: grid; place-items: center; padding: clamp(12px, 3vw, 30px); overflow: auto; }
-.reader-canvas-wrap { position: relative; box-shadow: 0 40px 90px -40px #000; border-radius: 4px; overflow: hidden; background: #fff; }
-.reader-canvas-wrap canvas { display: block; max-width: 100%; height: auto; }
+.reader-stage {
+  position: relative; display: grid; place-items: center; padding: clamp(12px, 3vw, 30px); overflow: auto;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(201, 166, 107, .07), transparent 62%),
+    radial-gradient(90% 60% at 50% 110%, rgba(90, 120, 190, .06), transparent 60%),
+    var(--bg-deep);
+}
+.reader-canvas-wrap {
+  position: relative; width: fit-content; max-width: none; border-radius: 6px; overflow: hidden;
+  background: #FBFAF7;
+  box-shadow: 0 34px 80px -34px rgba(0, 0, 0, .9), 0 0 0 1px rgba(201, 166, 107, .16);
+}
+.reader-canvas-wrap canvas { display: block; max-width: none; height: auto; }
 .reader-foot { border-top: 1px solid var(--line-soft); padding: 10px clamp(12px, 2.4vw, 24px) 14px; }
 .reader-foot__inner { display: flex; align-items: center; gap: 14px; }
 .reader-foot .progress { flex: 1; }
