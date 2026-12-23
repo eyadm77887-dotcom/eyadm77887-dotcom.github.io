@@ -677,6 +677,7 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
 }
 @media (max-width: 520px) {
   .awaken__stage { width: min(62vw, 210px); }
+  .awaken__label { top: calc(50% + min(62vw, 210px) * .7072 + 24px); }
 }
 
 /* ---------- Toast ---------- */
