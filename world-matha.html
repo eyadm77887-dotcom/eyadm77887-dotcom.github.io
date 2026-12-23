@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماذا تنتظر؟ — عالم إياد الأدبي</title>
+<meta name="description" content="هاروتو شاب يعيش في أوساكا، في مدينة لم تكن مميزة عند الآخرين، لكنها كانت بالنسبة له أكثر من مجرد مكان. قصة تمضي بين مدينتين وبضع محطات، عن أشياء صغيرة">
+<meta name="theme-color" content="#080B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ماذا تنتظر؟ — عالم إياد الأدبي">
+<meta property="og:description" content="هاروتو شاب يعيش في أوساكا، في مدينة لم تكن مميزة عند الآخرين، لكنها كانت بالنسبة له أكثر من مجرد مكان. قصة تمضي بين مدينتين وبضع محطات، عن أشياء صغيرة">
+<meta property="og:image" content="assets/img/world-matha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
+      <span class="brand__mark">EM</span>
+      <span><span class="brand__name" data-brand="name">إياد</span><span class="brand__sub">EYAD'S UNIVERSE</span></span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a class="nav__link" href="index.html">الرئيسية</a>
+      <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
+      <a class="nav__link" href="library.html">المكتبة</a>
+      <a class="nav__link" href="about.html">عن المؤلف</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
+      <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer__list" aria-label="قائمة الجوال">
+    <a href="index.html">الرئيسية <span>HOME</span></a>
+    <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
+    <a href="library.html">المكتبة <span>LIBRARY</span></a>
+    <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
+  </nav>
+</div>
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
+  <div class="search__head">
+    <div class="search__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" placeholder="ابحث في العوالم والكتب والفصول…" aria-label="كلمة البحث">
+    </div>
+    <button class="icon-btn" data-search-close aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="search__body">
+    <p class="search__hint">اكتب اسم رواية، شخصية، فصل، أو كلمة من اقتباس…</p>
+    <div class="search__results"></div>
+  </div>
+</div>
+<main id="main">
+  <header class="world-hero" style="--accent:#E0705A">
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="world-hero__back" href="index.html#worlds">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        العودة إلى العوالم
+      </a>
+      <div class="world-hero__grid">
+        <div class="world-hero__cover">
+          <div class="book-stage">
+            <div class="book3d" data-book="matha">
+              <div class="book3d__glow" style="background:radial-gradient(closest-side,rgba(224,112,90,.45),transparent 72%)"></div>
+              <div class="book3d__spine"></div>
+              <div class="book3d__pages"></div>
+              <div class="book3d__face"><img src="assets/img/cover-matha.jpg" alt="غلاف ماذا تنتظر؟" width="900" height="1274"></div>
+            </div>
+          </div>
+        </div>
+        <div class="world-hero__text">
+          <span class="eyebrow eyebrow--plain">عالم ٣</span>
+          <h1 class="world-hero__title">ماذا تنتظر؟</h1>
+          <div class="world-hero__meta">
+            <span>حكاية إنسانية</span><span class="dot"></span>
+            <span>108 صفحة</span><span class="dot"></span>
+            <span>إهداء</span>
+          </div>
+          <p class="world-hero__blurb">هاروتو شاب يعيش في أوساكا، في مدينة لم تكن مميزة عند الآخرين، لكنها كانت بالنسبة له أكثر من مجرد مكان. قصة تمضي بين مدينتين وبضع محطات، عن أشياء صغيرة لا ينساها أحد، وعن سؤال بسيط لا مفرّ منه: ماذا تنتظر؟</p>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.» <span style="color:var(--muted);font-size:.85em">— هاروتو</span></p>
+          <div class="world-hero__cta">
+            <a class="btn btn--gold" href="reader.html?book=matha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section--tight" data-tabs>
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="محتوى العالم">
+        <button class="tab" role="tab" id="tab-characters" aria-controls="panel-characters" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> الشخصيات</button>
+        <button class="tab" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 7c-2.5 0-4 1.8-4 4.2S6.4 15 8.4 15c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/><path d="M18.5 7c-2.5 0-4 1.8-4 4.2s1.4 3.8 3.4 3.8c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/></svg> الاقتباسات</button>
+        <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 4.5 3.5 6.8v13L9 17.5l6 2.3 5.5-2.3v-13L15 6.8z"/><path d="M9 4.5v13M15 6.8v13"/></svg> خريطة العالم</button>
+        <button class="tab" role="tab" id="tab-chapters" aria-controls="panel-chapters" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> الفصول</button>
+      </div>
+
+      <div class="panel" id="panel-characters" role="tabpanel" aria-labelledby="tab-characters">
+        <p class="map__sub" style="margin-bottom:20px">أسماء كما وردت في نص الكتاب.</p>
+        <div class="characters">
+          
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ه</div>
+            <h3>هاروتو</h3>
+            <p class="character__role">صاحب الحكاية</p>
+            <p>شاب هادئ يتردّد، يحب الأشياء التي يعرف أنها ستحدث، ويعيش في أوساكا حيث الشوارع التي حفظ خطواتها.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">م</div>
+            <h3>ميساكي</h3>
+            <p class="character__role">شخصية محورية</p>
+            <p>أحيانًا لا تبدأ القصة عندما يقع أحدهم في الحب، بل عندما يبدأ شخص آخر في النظر إليه بطريقة مختلفة.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">س</div>
+            <h3>سايوري</h3>
+            <p class="character__role">شخصية محورية</p>
+            <p>من الناس الذين يدخلون حياتنا ليس لأنهم سيبقون فيها، بل لأنهم يرون شيئًا داخلنا قبل أن نراه نحن.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ن</div>
+            <h3>نانامي</h3>
+            <p class="character__role">والدته</p>
+            <p>صوتها يأتي من خارج الغرفة، وتضع الإفطار على الطاولة، وتقول الجملة نفسها دائمًا.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ت</div>
+            <h3>تاكِرو</h3>
+            <p class="character__role">والده</p>
+            <p>رجل هادئ، يجلس في الجهة الأخرى من الطاولة يقرأ الأوراق قبل الذهاب إلى العمل.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden>
+        <div class="quotes">
+          
+          <blockquote class="quote">
+            <p>كل واحدٍ منا وقف يومًا في مكانٍ ما، وانتظر.</p>
+            <footer>من المقدمة</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>هاروتو ليس بطلًا. لا ينقذ العالم، ولا ينتصر بشجاعة في لحظة كبرى واحدة. إنه هادئ، يتردّد، ويترك قطارًا يرحل وقلبه ما يزال في يده.</p>
+            <footer>من المقدمة</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.</p>
+            <footer>الإهداء — هاروتو</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <div class="map">
+          <h3 class="map__title">المحطات</h3>
+          <p class="map__sub">خط سير الحكاية كما تظهر في فهرس الكتاب.</p>
+          <div class="timeline">
+            
+            <div class="tl-item">
+              <span class="tl-item__k">البداية</span>
+              <h4>أوساكا</h4>
+              <p>المدينة التي لم تكن مميزة عند الآخرين، وكانت بالنسبة له أكثر من مجرد مكان.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">الانتقال</span>
+              <h4>طوكيو</h4>
+              <p>أول يوم في مدينة أخرى، وشعور لا يعرف اسمه بعد.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">الناس</span>
+              <h4>ميساكي وسايوري</h4>
+              <p>من يدخلون الحياة ويرون شيئًا فيها قبل صاحبها.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">القطار</span>
+              <h4>القطار الذي لم أركبه</h4>
+              <p>لحظة لا يعود بعدها الانتظار كما كان.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">النهاية</span>
+              <h4>بعد آخر قطار</h4>
+              <p>آخر صفحة في الحكاية، وأول صفحة بعدها.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <p class="map__sub" style="margin-bottom:20px">اضغط على أي فصل لتفتحه في القارئ عند صفحته.</p>
+        <div class="chapter-list"><a class="chapter-link" href="reader.html?book=matha&page=7"><b>—</b><span>قبل أن تبدأ</span><i>ص 7</i></a><a class="chapter-link" href="reader.html?book=matha&page=8"><b>١</b><span>ماذا تنتظر؟</span><i>ص 8</i></a><a class="chapter-link" href="reader.html?book=matha&page=15"><b>٢</b><span>المدينة التي تركتها</span><i>ص 15</i></a><a class="chapter-link" href="reader.html?book=matha&page=21"><b>٣</b><span>أول يوم في طوكيو</span><i>ص 21</i></a><a class="chapter-link" href="reader.html?book=matha&page=26"><b>٤</b><span>شعور لا أعرف اسمه</span><i>ص 26</i></a><a class="chapter-link" href="reader.html?book=matha&page=30"><b>٥</b><span>حين بدأت ألاحظها</span><i>ص 30</i></a><a class="chapter-link" href="reader.html?book=matha&page=35"><b>٦</b><span>أشياء صغيرة لا ينساها أحد</span><i>ص 35</i></a><a class="chapter-link" href="reader.html?book=matha&page=39"><b>٧</b><span>ما الذي أريده حقًّا؟</span><i>ص 39</i></a><a class="chapter-link" href="reader.html?book=matha&page=43"><b>٨</b><span>صديق جديد</span><i>ص 43</i></a><a class="chapter-link" href="reader.html?book=matha&page=48"><b>٩</b><span>الأسئلة التي لا أطرحها</span><i>ص 48</i></a><a class="chapter-link" href="reader.html?book=matha&page=53"><b>١٠</b><span>محطة أخرى</span><i>ص 53</i></a><a class="chapter-link" href="reader.html?book=matha&page=57"><b>١١</b><span>ميساكي</span><i>ص 57</i></a><a class="chapter-link" href="reader.html?book=matha&page=61"><b>١٢</b><span>أشياء لم أقلها</span><i>ص 61</i></a><a class="chapter-link" href="reader.html?book=matha&page=66"><b>١٣</b><span>الانتظار</span><i>ص 66</i></a><a class="chapter-link" href="reader.html?book=matha&page=70"><b>١٤</b><span>حين بدأت أفهم</span><i>ص 70</i></a><a class="chapter-link" href="reader.html?book=matha&page=74"><b>١٥</b><span>سايوري</span><i>ص 74</i></a><a class="chapter-link" href="reader.html?book=matha&page=79"><b>١٦</b><span>القطار الذي لم أركبه</span><i>ص 79</i></a><a class="chapter-link" href="reader.html?book=matha&page=83"><b>١٧</b><span>ليس ذنب أحد</span><i>ص 83</i></a><a class="chapter-link" href="reader.html?book=matha&page=88"><b>١٨</b><span>أنا أيضًا كنت مخطئًا</span><i>ص 88</i></a><a class="chapter-link" href="reader.html?book=matha&page=93"><b>١٩</b><span>النهاية التي لم أتوقعها</span><i>ص 93</i></a><a class="chapter-link" href="reader.html?book=matha&page=97"><b>٢٠</b><span>الجواب</span><i>ص 97</i></a><a class="chapter-link" href="reader.html?book=matha&page=101"><b>٢١</b><span>لم أعد أنتظر</span><i>ص 101</i></a><a class="chapter-link" href="reader.html?book=matha&page=107"><b>—</b><span>بعد آخر قطار</span><i>ص 107</i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="notes">
+        <span class="notes__tag">خلف الكواليس — ملاحظات المؤلف</span>
+        <p><strong>كيف كُتب هذا العمل:</strong> حكاية إنسانية قصيرة تقع بين أوساكا وطوكيو. الفكرة والشخصيات والعالم من تأليف المؤلف، والنص نُفّذ بمساعدة الذكاء الاصطناعي بتوجيه منه.</p>
+        <p style="font-size:.86rem;opacity:.85">هذه المساحة مخصّصة لملاحظات المؤلف عن الكتابة والرحلة؛ يمكن إضافة أي نص جديد هنا في أي وقت.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">عوالم أخرى</span>
+        <h2>أكمل الرحلة</h2>
+      </div>
+      <div class="works-row">
+        
+        <a class="work-mini" href="world-hayth.html">
+          <img src="assets/img/cover-hayth.jpg" alt="غلاف حيث لا نصل" loading="lazy" width="900" height="1274">
+          <span><b>حيث لا نصل</b>خيال علمي</span>
+        </a>
+        <a class="work-mini" href="world-lost.html">
+          <img src="assets/img/cover-lost.jpg" alt="غلاف Lost Horizon" loading="lazy" width="900" height="1274">
+          <span><b>Lost Horizon</b>مغامرة وغموض</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
+        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
+      </div>
+      <div>
+        <h4>العوالم</h4>
+        <ul>
+          <li><a href="world-hayth.html">حيث لا نصل</a></li>
+          <li><a href="world-lost.html">Lost Horizon</a></li>
+          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="library.html">المكتبة</a></li>
+          <li><a href="about.html">عن المؤلف</a></li>
+          <li><a href="reader.html?book=hayth">القارئ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
+      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

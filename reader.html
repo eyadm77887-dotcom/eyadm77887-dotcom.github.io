@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>القارئ — عالم إياد الأدبي</title>
+<meta name="description" content="قارئ الكتب: اقرأ روايات إياد كاملة، مع حفظ موضع القراءة والعلامات.">
+<meta name="theme-color" content="#05070C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="القارئ — عالم إياد الأدبي">
+<meta property="og:description" content="اقرأ الروايات كاملة داخل الموقع، وتابع تقدّمك.">
+<meta property="og:image" content="assets/img/hero-bg.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="reader">
+<a class="skip-link" href="#stage">تجاوز إلى الصفحة</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="reader-bar">
+  <div class="reader-bar__title">
+    <a class="icon-btn" href="library.html" aria-label="رجوع إلى المكتبة" title="المكتبة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+    </a>
+    <b id="book-title">الكتاب</b>
+  </div>
+
+  <div class="reader-bar__group">
+    <button class="icon-btn" id="prev" aria-label="الصفحة السابقة" title="السابق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="reader-bar__page" id="page-label">— / —</span>
+    <button class="icon-btn" id="next" aria-label="الصفحة التالية" title="التالي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="reader-bar__group">
+    <button class="icon-btn" id="zoom-out" aria-label="تصغير" title="تصغير">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/></svg>
+    </button>
+    <span class="reader-bar__page" id="zoom-label" style="min-width:52px">100%</span>
+    <button class="icon-btn" id="zoom-in" aria-label="تكبير" title="تكبير">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+
+  <div class="reader-bar__group">
+    <button class="icon-btn" id="contents" aria-label="الفهرس" title="الفهرس">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+    </button>
+    <button class="icon-btn reader-bm" id="bookmark" aria-label="حفظ علامة" title="علامة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4h12v17l-6-4.2L6 21z"/></svg>
+    </button>
+    <button class="icon-btn" id="fullscreen" aria-label="ملء الشاشة" title="ملء الشاشة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <a class="icon-btn" id="pdf-link" href="#" target="_blank" rel="noopener" aria-label="فتح ملف PDF" title="ملف PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="reader-stage" id="stage">
+  <div class="reader-status" id="status">
+    <div class="reader-status__box">
+      <h2>جاري تحميل الكتاب…</h2>
+      <p>لحظات وتظهر الصفحة الأولى.</p>
+    </div>
+  </div>
+  <div class="reader-canvas-wrap" id="wrap" hidden><canvas id="canvas"></canvas></div>
+</main>
+
+<footer class="reader-foot">
+  <div class="reader-foot__inner">
+    <span class="reader-foot__pct" id="pct">0%</span>
+    <div class="progress"><span id="bar"></span></div>
+    <button class="btn btn--quiet btn--sm" id="resume" hidden>أكمل من صفحة <span id="resume-n"></span></button>
+  </div>
+</footer>
+
+<aside class="drawer" id="toc" aria-hidden="true" style="grid-template-rows:auto 1fr">
+  <div class="drawer__head">
+    <b style="font-size:1rem">الفهرس</b>
+    <button class="icon-btn" data-toc-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer__list" id="toc-list" style="overflow:auto;display:block;padding:18px 24px 40px"></div>
+</aside>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/vendor/pdf.min.js"></script>
+<script src="assets/js/reader.js"></script>
+</body>
+</html>

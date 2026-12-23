@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Horizon — عالم إياد الأدبي</title>
+<meta name="description" content="تبدأ الحكاية بكتاب من نوع لا يُفتح إلا مرة واحدة، وبأخوين لم يكن مقدَّرًا لأيّ منهما أن يفتحه وحده: أحدهما لم يستطع مقاومة باب مغلق، والآخر لم يحتمل أ">
+<meta name="theme-color" content="#080B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lost Horizon — عالم إياد الأدبي">
+<meta property="og:description" content="تبدأ الحكاية بكتاب من نوع لا يُفتح إلا مرة واحدة، وبأخوين لم يكن مقدَّرًا لأيّ منهما أن يفتحه وحده: أحدهما لم يستطع مقاومة باب مغلق، والآخر لم يحتمل أ">
+<meta property="og:image" content="assets/img/world-lost.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
+      <span class="brand__mark">EM</span>
+      <span><span class="brand__name" data-brand="name">إياد</span><span class="brand__sub">EYAD'S UNIVERSE</span></span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a class="nav__link" href="index.html">الرئيسية</a>
+      <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
+      <a class="nav__link" href="library.html">المكتبة</a>
+      <a class="nav__link" href="about.html">عن المؤلف</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
+      <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer__list" aria-label="قائمة الجوال">
+    <a href="index.html">الرئيسية <span>HOME</span></a>
+    <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
+    <a href="library.html">المكتبة <span>LIBRARY</span></a>
+    <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
+  </nav>
+</div>
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
+  <div class="search__head">
+    <div class="search__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" placeholder="ابحث في العوالم والكتب والفصول…" aria-label="كلمة البحث">
+    </div>
+    <button class="icon-btn" data-search-close aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="search__body">
+    <p class="search__hint">اكتب اسم رواية، شخصية، فصل، أو كلمة من اقتباس…</p>
+    <div class="search__results"></div>
+  </div>
+</div>
+<main id="main">
+  <header class="world-hero" style="--accent:#D89A4E">
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="world-hero__back" href="index.html#worlds">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        العودة إلى العوالم
+      </a>
+      <div class="world-hero__grid">
+        <div class="world-hero__cover">
+          <div class="book-stage">
+            <div class="book3d" data-book="lost">
+              <div class="book3d__glow" style="background:radial-gradient(closest-side,rgba(216,154,78,.45),transparent 72%)"></div>
+              <div class="book3d__spine"></div>
+              <div class="book3d__pages"></div>
+              <div class="book3d__face"><img src="assets/img/cover-lost.jpg" alt="غلاف Lost Horizon" width="900" height="1274"></div>
+            </div>
+          </div>
+        </div>
+        <div class="world-hero__text">
+          <span class="eyebrow eyebrow--plain">عالم ٢</span>
+          <h1 class="world-hero__title">Lost Horizon</h1>
+          <div class="world-hero__meta">
+            <span>مغامرة وغموض</span><span class="dot"></span>
+            <span>49 صفحة</span><span class="dot"></span>
+            <span>إهداء</span>
+          </div>
+          <p class="world-hero__blurb">تبدأ الحكاية بكتاب من نوع لا يُفتح إلا مرة واحدة، وبأخوين لم يكن مقدَّرًا لأيّ منهما أن يفتحه وحده: أحدهما لم يستطع مقاومة باب مغلق، والآخر لم يحتمل أن يتركه يعبره بمفرده. بين أهرامات وليالي صحراء وحارث عجوز يعرف أكثر مما يقول، هذه قصة عن يدٍ تفلت، وعن كل ما قد يفعله المرء ليمسك بها من جديد.</p>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«ما زلتُ ممسكًا بيدك يا عمر. انتظرني.» <span style="color:var(--muted);font-size:.85em">— آدم</span></p>
+          <div class="world-hero__cta">
+            <a class="btn btn--gold" href="reader.html?book=lost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section--tight" data-tabs>
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="محتوى العالم">
+        <button class="tab" role="tab" id="tab-characters" aria-controls="panel-characters" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> الشخصيات</button>
+        <button class="tab" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 7c-2.5 0-4 1.8-4 4.2S6.4 15 8.4 15c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/><path d="M18.5 7c-2.5 0-4 1.8-4 4.2s1.4 3.8 3.4 3.8c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/></svg> الاقتباسات</button>
+        <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 4.5 3.5 6.8v13L9 17.5l6 2.3 5.5-2.3v-13L15 6.8z"/><path d="M9 4.5v13M15 6.8v13"/></svg> خريطة العالم</button>
+        <button class="tab" role="tab" id="tab-chapters" aria-controls="panel-chapters" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> الفصول</button>
+      </div>
+
+      <div class="panel" id="panel-characters" role="tabpanel" aria-labelledby="tab-characters">
+        <p class="map__sub" style="margin-bottom:20px">أسماء كما وردت في نص الكتاب.</p>
+        <div class="characters">
+          
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">آ</div>
+            <h3>آدم</h3>
+            <p class="character__role">أحد الأخوين</p>
+            <p>الأخ الذي لم يحتمل أن يترك أخاه يعبر الباب المغلق بمفرده، والذي ظلّ ممسكًا بيده.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ع</div>
+            <h3>عمر</h3>
+            <p class="character__role">الأخ الآخر</p>
+            <p>الذي لم يستطع مقاومة باب مغلق، والذي يدور حوله انتظار الحكاية كلها.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ت</div>
+            <h3>تارا</h3>
+            <p class="character__role">حفيدة صاحب المكتبة</p>
+            <p>فتاة في مقتبل العمر، تشعّ عيناها بذكاء حاد وفضول لا ينتهي، وتشعر أن جدّها ليس كباقي الأجداد.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ن</div>
+            <h3>نديم</h3>
+            <p class="character__role">حاضر دائمًا</p>
+            <p>يجلس على الكرسي الخشبي بجانب النافذة في صمته المعتاد، كأن الغرفة لم تكن لتكتمل بدونه.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ج</div>
+            <h3>الجد</h3>
+            <p class="character__role">صاحب المكتبة</p>
+            <p>الرجل المسنّ الذي يرى ما وراء جدران غرفته، ويعرف أكثر مما يقول.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">س</div>
+            <h3>سكار</h3>
+            <p class="character__role">الخصم</p>
+            <p>شخص يظنّ نفسه مجرد رجل انتظر طويلًا.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden>
+        <div class="quotes">
+          
+          <blockquote class="quote">
+            <p>بعض الكتب لا تُكتب. بل يُعثر عليها.</p>
+            <footer>من المقدمة</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>تحت الرمال والأحجار، هذه قصة عن يدٍ تفلت، وعن كل ما قد يفعله المرء ليمسك بها من جديد.</p>
+            <footer>من المقدمة</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>ما زلتُ ممسكًا بيدك يا عمر. انتظرني.</p>
+            <footer>الإهداء — آدم</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <div class="map">
+          <h3 class="map__title">خط السير</h3>
+          <p class="map__sub">محطات الجزء الأول، كما تظهر في فهرس الكتاب.</p>
+          <div class="timeline">
+            
+            <div class="tl-item">
+              <span class="tl-item__k">البداية</span>
+              <h4>غبار الزمن</h4>
+              <p>مكتبة قديمة، ساعة حائطية خشبية، ورجل مسنّ ينظر إلى ما لا يراه أحد.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">ما وراء الباب</span>
+              <h4>أسري الفراعنة</h4>
+              <p>أهرامات وليالٍ صحراوية، وحارث عجوز يعرف أكثر مما يقول.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">الطريق</span>
+              <h4>طريق الأحجار المفقودة</h4>
+              <p>الطريق الذي يبدأ به البحث عن ما سقط من اليد.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">العتبة</span>
+              <h4>البوابة المظلمة</h4>
+              <p>الباب الذي لا يُفتح إلا مرة واحدة.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">العودة</span>
+              <h4>عودة منكسرة</h4>
+              <p>ما يعود به من عبر، وما يتركه خلفه.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">التالي</span>
+              <h4>إلى الأفق التالي</h4>
+              <p>نهاية الجزء الأول، وبداية ما بعده.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <p class="map__sub" style="margin-bottom:20px">اضغط على أي فصل لتفتحه في القارئ عند صفحته.</p>
+        <div class="chapter-list"><a class="chapter-link" href="reader.html?book=lost&page=7"><b>—</b><span>الكتاب الذي بلا عنوان</span><i>ص 7</i></a><a class="chapter-link" href="reader.html?book=lost&page=8"><b>١</b><span>غبار الزمن</span><i>ص 8</i></a><a class="chapter-link" href="reader.html?book=lost&page=13"><b>٢</b><span>أسري الفراعنة</span><i>ص 13</i></a><a class="chapter-link" href="reader.html?book=lost&page=19"><b>٣</b><span>ظلال في الصحراء</span><i>ص 19</i></a><a class="chapter-link" href="reader.html?book=lost&page=26"><b>٤</b><span>طريق الأحجار المفقودة</span><i>ص 26</i></a><a class="chapter-link" href="reader.html?book=lost&page=37"><b>٥</b><span>البوابة المظلمة</span><i>ص 37</i></a><a class="chapter-link" href="reader.html?book=lost&page=42"><b>٦</b><span>عودة منكسرة</span><i>ص 42</i></a><a class="chapter-link" href="reader.html?book=lost&page=48"><b>—</b><span>إلى الأفق التالي</span><i>ص 48</i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="notes">
+        <span class="notes__tag">خلف الكواليس — ملاحظات المؤلف</span>
+        <p><strong>كيف كُتب هذا العمل:</strong> هذا هو الجزء الأول من الحكاية، وينتهي عند أفق مفتوح. الفكرة والعالم والشخصيات من تأليف المؤلف، والنص نُفّذ بمساعدة الذكاء الاصطناعي بتوجيه منه.</p>
+        <p style="font-size:.86rem;opacity:.85">هذه المساحة مخصّصة لملاحظات المؤلف عن الكتابة والرحلة؛ يمكن إضافة أي نص جديد هنا في أي وقت.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">عوالم أخرى</span>
+        <h2>أكمل الرحلة</h2>
+      </div>
+      <div class="works-row">
+        
+        <a class="work-mini" href="world-hayth.html">
+          <img src="assets/img/cover-hayth.jpg" alt="غلاف حيث لا نصل" loading="lazy" width="900" height="1274">
+          <span><b>حيث لا نصل</b>خيال علمي</span>
+        </a>
+        <a class="work-mini" href="world-matha.html">
+          <img src="assets/img/cover-matha.jpg" alt="غلاف ماذا تنتظر؟" loading="lazy" width="900" height="1274">
+          <span><b>ماذا تنتظر؟</b>حكاية إنسانية</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
+        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
+      </div>
+      <div>
+        <h4>العوالم</h4>
+        <ul>
+          <li><a href="world-hayth.html">حيث لا نصل</a></li>
+          <li><a href="world-lost.html">Lost Horizon</a></li>
+          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="library.html">المكتبة</a></li>
+          <li><a href="about.html">عن المؤلف</a></li>
+          <li><a href="reader.html?book=hayth">القارئ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
+      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

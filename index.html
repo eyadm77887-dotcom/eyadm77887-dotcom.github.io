@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم إياد الأدبي — EYAD'S UNIVERSE</title>
+<meta name="description" content="الموقع الرسمي لعالم إياد الأدبي: ثلاثة عوالم — «حيث لا نصل» خيال علمي، «Lost Horizon» مغامرة وغموض، و«ماذا تنتظر؟» حكاية إنسانية. اقرأ الكتب، ادخل العوالم، واكتشف الشخصيات والاقتباسات.">
+<meta name="theme-color" content="#080B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عالم إياد الأدبي — EYAD'S UNIVERSE">
+<meta property="og:description" content="ثلاثة عوالم. كل بوابة منها حكاية.">
+<meta property="og:image" content="assets/img/hero-bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
+      <span class="brand__mark">EM</span>
+      <span>
+        <span class="brand__name" data-brand="name">إياد</span>
+        <span class="brand__sub">EYAD'S UNIVERSE</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a class="nav__link" href="index.html" aria-current="page">الرئيسية</a>
+      <a class="nav__link" href="index.html#worlds">العوالم</a>
+      <a class="nav__link" href="library.html">المكتبة</a>
+      <a class="nav__link" href="about.html">عن المؤلف</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-search-open aria-label="ابحث في الموقع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
+      <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer__list" aria-label="قائمة الجوال">
+    <a href="index.html">الرئيسية <span>HOME</span></a>
+    <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
+    <a href="library.html">المكتبة <span>LIBRARY</span></a>
+    <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
+  </nav>
+</div>
+
+<!-- SEARCH -->
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
+  <div class="search__head">
+    <div class="search__field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" placeholder="ابحث في العوالم والكتب والفصول…" aria-label="كلمة البحث">
+    </div>
+    <button class="icon-btn" data-search-close aria-label="إغلاق البحث">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="search__body">
+    <p class="search__hint">اكتب اسم رواية، شخصية، فصل، أو كلمة من اقتباس…</p>
+    <div class="search__results"></div>
+  </div>
+</div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__content">
+      <span class="eyebrow" data-brand="role">مؤلف وصاحب الرؤية الإبداعية</span>
+      <h1 class="hero__title">عالم <span data-brand="name">إياد</span> الأدبي</h1>
+      <p class="hero__latin latin">EYAD'S UNIVERSE</p>
+      <span class="hero__rule" aria-hidden="true"></span>
+      <p class="hero__tagline" data-brand="tagline">ثلاثة عوالم. كل بوابة منها حكاية.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#worlds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 5.4-5.4 2.1 2.1-5.4z"/></svg>
+          اكتشف العوالم
+        </a>
+        <a class="btn btn--ghost" href="library.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg>
+          مكتبة الأعمال
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><i></i><span>اكتشف المزيد</span></div>
+  </section>
+
+  <!-- PORTALS -->
+  <section class="section" id="worlds">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">العوالم الثلاثة</span>
+        <h2>اختر البوابة التي تناسبك</h2>
+        <p>لكل رواية عالمها: فضاء بارد فيه ضوء بعيد، صحراء تنتظر من يفتح كتابها، ومدينة يابانية يقف فيها أحدهم على رصيف القطار.</p>
+      </div>
+
+      <div class="portals">
+        <!-- HAYTH -->
+        <article class="portal reveal" style="--accent:#7C86FF" data-delay="0">
+          <div class="portal__bg" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
+          <span class="portal__num">I</span>
+          <span class="portal__genre-chip">خيال علمي</span>
+          <div class="portal__body">
+            <button class="book-stage" data-awaken="hayth" aria-label="ادخل عالم حيث لا نصل">
+              <span class="book3d book3d--pulse">
+                <span class="book3d__glow"></span>
+                <span class="book3d__spine"></span>
+                <span class="book3d__pages"></span>
+                <span class="book3d__face"><img src="assets/img/cover-hayth.jpg" alt="غلاف رواية حيث لا نصل" width="900" height="1274" loading="lazy"></span>
+              </span>
+            </button>
+            <h3 class="portal__title">حيث لا نصل</h3>
+            <p class="portal__genre">خيال علمي</p>
+            <div class="portal__actions">
+              <a class="btn btn--gold" href="world-hayth.html" data-awaken="hayth">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+                ادخل العالم
+              </a>
+              <a class="btn btn--ghost" href="reader.html?book=hayth">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg>
+                اقرأ الكتاب
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- LOST HORIZON -->
+        <article class="portal reveal" style="--accent:#D89A4E" data-delay="90">
+          <div class="portal__bg" style="background-image:url('assets/img/world-lost.jpg')" aria-hidden="true"></div>
+          <span class="portal__num">II</span>
+          <span class="portal__genre-chip">مغامرة وغموض</span>
+          <div class="portal__body">
+            <button class="book-stage" data-awaken="lost" aria-label="ادخل عالم Lost Horizon">
+              <span class="book3d book3d--pulse">
+                <span class="book3d__glow"></span>
+                <span class="book3d__spine"></span>
+                <span class="book3d__pages"></span>
+                <span class="book3d__face"><img src="assets/img/cover-lost.jpg" alt="غلاف رواية Lost Horizon" width="900" height="1274" loading="lazy"></span>
+              </span>
+            </button>
+            <h3 class="portal__title">Lost Horizon</h3>
+            <p class="portal__genre">مغامرة وغموض</p>
+            <div class="portal__actions">
+              <a class="btn btn--gold" href="world-lost.html" data-awaken="lost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+                ادخل العالم
+              </a>
+              <a class="btn btn--ghost" href="reader.html?book=lost">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg>
+                اقرأ الكتاب
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MATHA -->
+        <article class="portal reveal" style="--accent:#E0705A" data-delay="180">
+          <div class="portal__bg" style="background-image:url('assets/img/world-matha.jpg')" aria-hidden="true"></div>
+          <span class="portal__num">III</span>
+          <span class="portal__genre-chip">حكاية إنسانية</span>
+          <div class="portal__body">
+            <button class="book-stage" data-awaken="matha" aria-label="ادخل عالم ماذا تنتظر؟">
+              <span class="book3d book3d--pulse">
+                <span class="book3d__glow"></span>
+                <span class="book3d__spine"></span>
+                <span class="book3d__pages"></span>
+                <span class="book3d__face"><img src="assets/img/cover-matha.jpg" alt="غلاف رواية ماذا تنتظر؟" width="900" height="1274" loading="lazy"></span>
+              </span>
+            </button>
+            <h3 class="portal__title">ماذا تنتظر؟</h3>
+            <p class="portal__genre">حكاية إنسانية</p>
+            <div class="portal__actions">
+              <a class="btn btn--gold" href="world-matha.html" data-awaken="matha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>
+                ادخل العالم
+              </a>
+              <a class="btn btn--ghost" href="reader.html?book=matha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg>
+                اقرأ الكتاب
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH -->
+  <section class="section path-sec" id="path">
+    <div class="path-sec__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">تجربة تفاعلية</span>
+        <h2>اختر مسارك</h2>
+        <p>لحظة واحدة، وقراران. اختر طريقك واعرف إلى أين ينتهي بك.</p>
+      </div>
+      <div class="path-card reveal" id="path-card"></div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
+        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
+      </div>
+      <div>
+        <h4>العوالم</h4>
+        <ul>
+          <li><a href="world-hayth.html">حيث لا نصل</a></li>
+          <li><a href="world-lost.html">Lost Horizon</a></li>
+          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="library.html">المكتبة</a></li>
+          <li><a href="about.html">عن المؤلف</a></li>
+          <li><a href="reader.html?book=hayth">القارئ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
+      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن المؤلف — عالم إياد الأدبي</title>
+<meta name="description" content="إياد — مؤلف وصاحب الرؤية الإبداعية. سيرة قصيرة، فلسفة إبداعية، والأعمال الثلاثة.">
+<meta name="theme-color" content="#080B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="عن المؤلف — عالم إياد الأدبي">
+<meta property="og:description" content="إياد — مؤلف وصاحب الرؤية الإبداعية. سيرة قصيرة، فلسفة إبداعية، والأعمال الثلاثة.">
+<meta property="og:image" content="assets/img/about-bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
+      <span class="brand__mark">EM</span>
+      <span><span class="brand__name" data-brand="name">إياد</span><span class="brand__sub">EYAD'S UNIVERSE</span></span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a class="nav__link" href="index.html">الرئيسية</a>
+      <a class="nav__link" href="index.html#worlds">العوالم</a>
+      <a class="nav__link" href="library.html">المكتبة</a>
+      <a class="nav__link" href="about.html" aria-current="page">عن المؤلف</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
+      <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer__list" aria-label="قائمة الجوال">
+    <a href="index.html">الرئيسية <span>HOME</span></a>
+    <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
+    <a href="library.html">المكتبة <span>LIBRARY</span></a>
+    <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
+  </nav>
+</div>
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
+  <div class="search__head">
+    <div class="search__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" placeholder="ابحث في العوالم والكتب والفصول…" aria-label="كلمة البحث">
+    </div>
+    <button class="icon-btn" data-search-close aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="search__body">
+    <p class="search__hint">اكتب اسم رواية، شخصية، فصل، أو كلمة من اقتباس…</p>
+    <div class="search__results"></div>
+  </div>
+</div>
+<main id="main">
+  <header class="about-hero">
+    <div class="about-hero__bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="about-hero__inner">
+        <span class="eyebrow" data-brand="role">مؤلف وصاحب الرؤية الإبداعية</span>
+        <h1 data-brand="name">إياد</h1>
+        <p class="about-hero__role">مؤلف وصاحب الرؤية الإبداعية</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="bio">
+        <p>أكتب رواياتي بمساعدة الذكاء الاصطناعي، لأن الأفكار التي في رأسي تحتاج أن تصبح شيئًا يمكن رؤيته. الفكرة، والعالم، والشخصيات، والقرارات السردية، كلها من تأليفي؛ والنص يُنفّذ بتوجيه مني حتى يصل إلى الشكل الذي أريده.</p>
+        <p>أعمالي تتنقّل بين الحياة اليومية والخيال العلمي: رسالة تُرسل إلى الفضاء ولا أحد يعرف إن كانت وصلت، كتاب لا يُفتح إلا مرة واحدة في صحراء تخفي أهراماتها ما لا يُقال، وشاب في أوساكا يقف على رصيف قطار ويسأل نفسه ماذا ينتظر.</p>
+        <p>هذا الموقع هو المكان الذي تجتمع فيه الأعمال الثلاثة: تُقرأ كاملة، وتُستكشف شخصياتها واقتباساتها وعوالمها.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">الفلسفة الإبداعية</span>
+        <h2>كيف تُصنع الحكاية</h2>
+      </div>
+      <div class="philosophy">
+        <article class="philo-card">
+          <h3>من الفكرة إلى الورق</h3>
+          <p>كل عمل يبدأ من فكرة واحدة واضحة في رأسي، ثم يُبنى حولها العالم والشخصيات. النص يُنفّذ بمساعدة الذكاء الاصطناعي بتوجيه مني، حتى يخرج بالشكل الذي أريده.</p>
+        </article>
+        <article class="philo-card">
+          <h3>بين اليومي والكبير</h3>
+          <p>أحب أن تتحرك الحكايات بين تفاصيل صغيرة يعرفها الجميع، وأسئلة كبيرة لا إجابة نهائية لها: الانتظار، الفقد، وما لا نصل إليه.</p>
+        </article>
+        <article class="philo-card">
+          <h3>القارئ شريك</h3>
+          <p>الكتب هنا كاملة، بلا حساب ولا حجب. يمكنك البدء من أي فصل، والرجوع في أي وقت إلى الصفحة التي توقفت عندها.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">الأعمال</span>
+        <h2>ثلاثة عوالم</h2>
+      </div>
+      <div class="works-row">
+        
+        <a class="work-mini" href="world-hayth.html">
+          <img src="assets/img/cover-hayth.jpg" alt="غلاف حيث لا نصل" loading="lazy" width="900" height="1274">
+          <span><b>حيث لا نصل</b>خيال علمي</span>
+        </a>
+        <a class="work-mini" href="world-lost.html">
+          <img src="assets/img/cover-lost.jpg" alt="غلاف Lost Horizon" loading="lazy" width="900" height="1274">
+          <span><b>Lost Horizon</b>مغامرة وغموض</span>
+        </a>
+        <a class="work-mini" href="world-matha.html">
+          <img src="assets/img/cover-matha.jpg" alt="غلاف ماذا تنتظر؟" loading="lazy" width="900" height="1274">
+          <span><b>ماذا تنتظر؟</b>حكاية إنسانية</span>
+        </a>
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <a class="btn btn--ghost" href="library.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> افتح المكتبة</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
+        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
+      </div>
+      <div>
+        <h4>العوالم</h4>
+        <ul>
+          <li><a href="world-hayth.html">حيث لا نصل</a></li>
+          <li><a href="world-lost.html">Lost Horizon</a></li>
+          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="library.html">المكتبة</a></li>
+          <li><a href="about.html">عن المؤلف</a></li>
+          <li><a href="reader.html?book=hayth">القارئ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
+      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

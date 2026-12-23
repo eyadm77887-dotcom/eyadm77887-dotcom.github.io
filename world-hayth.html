@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حيث لا نصل — عالم إياد الأدبي</title>
+<meta name="description" content="حكاية عن إيريم، فتاة هادئة تحب أن تفهم قبل أن تتكلم، تحمل حلمًا أكبر من صوتها، وتجد نفسها قائدة لرحلة لم تخطط لها. وهي أيضًا حكاية عن الذين يبقون على ">
+<meta name="theme-color" content="#080B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حيث لا نصل — عالم إياد الأدبي">
+<meta property="og:description" content="حكاية عن إيريم، فتاة هادئة تحب أن تفهم قبل أن تتكلم، تحمل حلمًا أكبر من صوتها، وتجد نفسها قائدة لرحلة لم تخطط لها. وهي أيضًا حكاية عن الذين يبقون على ">
+<meta property="og:image" content="assets/img/world-hayth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Wingx-Arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="عالم إياد الأدبي — الرئيسية">
+      <span class="brand__mark">EM</span>
+      <span><span class="brand__name" data-brand="name">إياد</span><span class="brand__sub">EYAD'S UNIVERSE</span></span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a class="nav__link" href="index.html">الرئيسية</a>
+      <a class="nav__link" href="index.html#worlds" aria-current="page">العوالم</a>
+      <a class="nav__link" href="library.html">المكتبة</a>
+      <a class="nav__link" href="about.html">عن المؤلف</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" data-search-open aria-label="ابحث في الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع"></button>
+      <button class="icon-btn nav__toggle" data-drawer-open aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+    <button class="icon-btn" data-drawer-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="drawer__list" aria-label="قائمة الجوال">
+    <a href="index.html">الرئيسية <span>HOME</span></a>
+    <a href="index.html#worlds">العوالم <span>WORLDS</span></a>
+    <a href="library.html">المكتبة <span>LIBRARY</span></a>
+    <a href="about.html">عن المؤلف <span>AUTHOR</span></a>
+  </nav>
+</div>
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="البحث">
+  <div class="search__head">
+    <div class="search__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" placeholder="ابحث في العوالم والكتب والفصول…" aria-label="كلمة البحث">
+    </div>
+    <button class="icon-btn" data-search-close aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="search__body">
+    <p class="search__hint">اكتب اسم رواية، شخصية، فصل، أو كلمة من اقتباس…</p>
+    <div class="search__results"></div>
+  </div>
+</div>
+<main id="main">
+  <header class="world-hero" style="--accent:#7C86FF">
+    <div class="world-hero__bg" style="background-image:url('assets/img/world-hayth.jpg')" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="world-hero__back" href="index.html#worlds">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        العودة إلى العوالم
+      </a>
+      <div class="world-hero__grid">
+        <div class="world-hero__cover">
+          <div class="book-stage">
+            <div class="book3d" data-book="hayth">
+              <div class="book3d__glow" style="background:radial-gradient(closest-side,rgba(124,134,255,.45),transparent 72%)"></div>
+              <div class="book3d__spine"></div>
+              <div class="book3d__pages"></div>
+              <div class="book3d__face"><img src="assets/img/cover-hayth.jpg" alt="غلاف حيث لا نصل" width="900" height="1274"></div>
+            </div>
+          </div>
+        </div>
+        <div class="world-hero__text">
+          <span class="eyebrow eyebrow--plain">عالم ١</span>
+          <h1 class="world-hero__title">حيث لا نصل</h1>
+          <div class="world-hero__meta">
+            <span>خيال علمي</span><span class="dot"></span>
+            <span>146 صفحة</span><span class="dot"></span>
+            <span>من الكتاب</span>
+          </div>
+          <p class="world-hero__blurb">حكاية عن إيريم، فتاة هادئة تحب أن تفهم قبل أن تتكلم، تحمل حلمًا أكبر من صوتها، وتجد نفسها قائدة لرحلة لم تخطط لها. وهي أيضًا حكاية عن الذين يبقون على الأرض: عن الأمهات والآباء، وعن الأصوات التي تنادي في الظلام دون جواب.</p>
+          <p class="world-hero__blurb" style="color:var(--gold-soft);border-inline-start:1px solid var(--line);padding-inline-start:16px">«وإلى كل من ظلّ ينتظر على الأرض، ولم يتوقف عن قول: نحن هنا.» <span style="color:var(--muted);font-size:.85em">— الإهداء</span></p>
+          <div class="world-hero__cta">
+            <a class="btn btn--gold" href="reader.html?book=hayth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M19 18.5H6.5"/></svg> اقرأ الكتاب</a>
+            <a class="btn btn--ghost" href="#characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> استكشف العالم</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section--tight" data-tabs>
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="محتوى العالم">
+        <button class="tab" role="tab" id="tab-characters" aria-controls="panel-characters" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 20a5.6 5.6 0 0 0-2.2-4.4"/></svg> الشخصيات</button>
+        <button class="tab" role="tab" id="tab-quotes" aria-controls="panel-quotes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 7c-2.5 0-4 1.8-4 4.2S6.4 15 8.4 15c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/><path d="M18.5 7c-2.5 0-4 1.8-4 4.2s1.4 3.8 3.4 3.8c.9 0 1.6-.3 2.1-.8-.2 1.9-1.4 3.3-3.1 4"/></svg> الاقتباسات</button>
+        <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 4.5 3.5 6.8v13L9 17.5l6 2.3 5.5-2.3v-13L15 6.8z"/><path d="M9 4.5v13M15 6.8v13"/></svg> خريطة العالم</button>
+        <button class="tab" role="tab" id="tab-chapters" aria-controls="panel-chapters" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> الفصول</button>
+      </div>
+
+      <div class="panel" id="panel-characters" role="tabpanel" aria-labelledby="tab-characters">
+        <p class="map__sub" style="margin-bottom:20px">أسماء كما وردت في نص الكتاب.</p>
+        <div class="characters">
+          
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">إ</div>
+            <h3>إيريم</h3>
+            <p class="character__role">بطلة الحكاية</p>
+            <p>فتاة من الدار البيضاء، هادئة، تحب أن تفهم قبل أن تتكلم، وتحمل حلمًا أكبر من صوتها.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">إ</div>
+            <h3>إيفن</h3>
+            <p class="character__role">رفيقها</p>
+            <p>روبوت بحجم طفل صغير، وصل إلى بيتهم وهي في الخامسة. كبر معها، وبقي صوته وعيناه كما هما.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">س</div>
+            <h3>سلمى</h3>
+            <p class="character__role">صديقة</p>
+            <p>زميلتها في مقرر الملاحة المدارية: سريعة الكلام، سريعة الضحك، من النوع الذي يدخل القاعة فيعرف الجميع أنه دخل.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">ل</div>
+            <h3>لُجين</h3>
+            <p class="character__role">من غرفة التحكم الأرضية</p>
+            <p>صوت الدار البيضاء في السمّاعات: دافئ وواضح، يتابع الرحلة من الأرض.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">د</div>
+            <h3>دانيال رويز</h3>
+            <p class="character__role">عالم كواكب وجيولوجيا</p>
+            <p>من أصحاب الملفات في البعثة، والوحيد الذي ترك في ملفه ما يشبه خطة عمل.</p>
+          </article>
+          <article class="character">
+            <div class="character__initial" aria-hidden="true">س</div>
+            <h3>سارين</h3>
+            <p class="character__role">من فريق البرج</p>
+            <p>الصوت الذي يحمل الأخبار الكبيرة من الأرض إلى المدار.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden>
+        <div class="quotes">
+          
+          <blockquote class="quote">
+            <p>لا يُرى من النجوم إلا ضوؤها، وضوؤها يخرج منها قبل أن نولد بزمن طويل. قد يكون النجم الذي ننظر إليه الليلة قد انطفأ منذ آلاف السنين، ولا نعرف ذلك، ونظل نراه كأنه حاضر.</p>
+            <footer>من المقدمة</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>نحن هنا، ولن نذهب إلى أي مكان.</p>
+            <footer>لُجين — من الفصل الثامن</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>وإلى كل من ظلّ ينتظر على الأرض، ولم يتوقف عن قول: نحن هنا.</p>
+            <footer>الإهداء</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <div class="map">
+          <h3 class="map__title">خريطة الرحلة</h3>
+          <p class="map__sub">المحطات التي يمرّ بها النص، بالترتيب — من الأرض إلى آخر ما في الخرائط.</p>
+          <div class="timeline">
+            
+            <div class="tl-item">
+              <span class="tl-item__k">الأرض</span>
+              <h4>الدار البيضاء</h4>
+              <p>بيت إيريم، وغرفة التحكم الأرضية التي تُسمَع منها الأصوات.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">الباب</span>
+              <h4>برنامج رواد الفضاء</h4>
+              <p>رسالة قبول تصل إلى هاتفها، وتغيّر ما بعدها.</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">المدار</span>
+              <h4>فيلاريس</h4>
+              <p>اسم البعثة التي تُنادى في السمّاعات: «فيلاريس، هل تسمعونني؟»</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-item__k">المجهول</span>
+              <h4>أرثون</h4>
+              <p>كوكب يدور حول نجم بعيد، في مجرة صغيرة على أطراف ما يمكن لمركبة بشرية أن تصل إليه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <p class="map__sub" style="margin-bottom:20px">اضغط على أي فصل لتفتحه في القارئ عند صفحته.</p>
+        <div class="chapter-list"><a class="chapter-link" href="reader.html?book=hayth&page=8"><b>—</b><span>مقدمة</span><i>ص 8</i></a><a class="chapter-link" href="reader.html?book=hayth&page=9"><b>١</b><span>الخامس والعشرون من يوليو</span><i>ص 9</i></a><a class="chapter-link" href="reader.html?book=hayth&page=18"><b>٢</b><span>ما لا يُقال</span><i>ص 18</i></a><a class="chapter-link" href="reader.html?book=hayth&page=28"><b>٣</b><span>الخبر</span><i>ص 28</i></a><a class="chapter-link" href="reader.html?book=hayth&page=37"><b>٤</b><span>ما سقط من السماء</span><i>ص 37</i></a><a class="chapter-link" href="reader.html?book=hayth&page=49"><b>٥</b><span>الملف</span><i>ص 49</i></a><a class="chapter-link" href="reader.html?book=hayth&page=60"><b>٦</b><span>أربعة أسماء</span><i>ص 60</i></a><a class="chapter-link" href="reader.html?book=hayth&page=69"><b>٧</b><span>الكوكب الذي لم يكن في الخرائط</span><i>ص 69</i></a><a class="chapter-link" href="reader.html?book=hayth&page=81"><b>٨</b><span>فيلاريس</span><i>ص 81</i></a><a class="chapter-link" href="reader.html?book=hayth&page=93"><b>٩</b><span>أرثون</span><i>ص 93</i></a><a class="chapter-link" href="reader.html?book=hayth&page=103"><b>١٠</b><span>ما لم يُكتب في السجل</span><i>ص 103</i></a><a class="chapter-link" href="reader.html?book=hayth&page=117"><b>١١</b><span>أحد عشر أسبوعًا</span><i>ص 117</i></a><a class="chapter-link" href="reader.html?book=hayth&page=130"><b>١٢</b><span>حيث لا نصل</span><i>ص 130</i></a><a class="chapter-link" href="reader.html?book=hayth&page=145"><b>—</b><span>خاتمة</span><i>ص 145</i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="notes">
+        <span class="notes__tag">خلف الكواليس — ملاحظات المؤلف</span>
+        <p><strong>كيف كُتب هذا العمل:</strong> الفكرة والعالم والشخصيات والقرارات السردية من تأليف المؤلف، والنص نُفّذ بمساعدة الذكاء الاصطناعي بتوجيه منه — كما ورد في صفحة حقوق الكتاب.</p>
+        <p style="font-size:.86rem;opacity:.85">هذه المساحة مخصّصة لملاحظات المؤلف عن الكتابة والرحلة؛ يمكن إضافة أي نص جديد هنا في أي وقت.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">عوالم أخرى</span>
+        <h2>أكمل الرحلة</h2>
+      </div>
+      <div class="works-row">
+        
+        <a class="work-mini" href="world-lost.html">
+          <img src="assets/img/cover-lost.jpg" alt="غلاف Lost Horizon" loading="lazy" width="900" height="1274">
+          <span><b>Lost Horizon</b>مغامرة وغموض</span>
+        </a>
+        <a class="work-mini" href="world-matha.html">
+          <img src="assets/img/cover-matha.jpg" alt="غلاف ماذا تنتظر؟" loading="lazy" width="900" height="1274">
+          <span><b>ماذا تنتظر؟</b>حكاية إنسانية</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__mark">EM</span><span class="brand__name" data-brand="name">إياد</span></a>
+        <p data-brand="intro">موقع واحد يجمع ثلاثة عوالم.</p>
+        <p class="latin" style="opacity:.7">EYAD'S UNIVERSE</p>
+      </div>
+      <div>
+        <h4>العوالم</h4>
+        <ul>
+          <li><a href="world-hayth.html">حيث لا نصل</a></li>
+          <li><a href="world-lost.html">Lost Horizon</a></li>
+          <li><a href="world-matha.html">ماذا تنتظر؟</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الموقع</h4>
+        <ul>
+          <li><a href="library.html">المكتبة</a></li>
+          <li><a href="about.html">عن المؤلف</a></li>
+          <li><a href="reader.html?book=hayth">القارئ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> <span data-brand="name">إياد</span> — جميع الحقوق محفوظة.</span>
+      <span>صُمّم هذا الموقع ليجمع الأعمال في مكان واحد.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
