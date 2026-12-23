@@ -601,6 +601,7 @@ p, li, .bio, .section-head p, .character p, .character__role, .quote p, .quote f
 .reader-foot .progress { flex: 1; }
 .reader-foot__pct { font-family: var(--font-lat); direction: ltr; font-size: .78rem; color: var(--muted); min-width: 44px; text-align: center; }
 .reader-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; color: var(--muted); gap: 14px; }
+.reader-status[hidden] { display: none; }
 .reader-status__box { max-width: 460px; display: grid; gap: 12px; justify-items: center; }
 .reader-status h2 { font-size: 1.2rem; color: var(--text); }
 .reader-turn { animation: pageTurn .45s var(--ease) both; }
