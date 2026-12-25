@@ -987,7 +987,15 @@
   /* ---------------- الإقلاع ---------------- */
   markPage();
   ROOT.innerHTML = '<div class="arch-loading"><div><i></i>جارٍ فتح الأرشيف…</div></div>';
-  fetch("assets/archive/archive.json", { cache: "no-cache" })
+  /* نسخة الكاش من وسم السكربت نفسه — تتغير مع كل دفعة (tools/stamp.py) */
+  var ASSET_VER = (function () {
+    try {
+      var s = document.currentScript || document.querySelector('script[src*="archive.js"]');
+      var m = s && /[?&]v=([0-9a-f]+)/.exec(s.src);
+      return m ? m[1] : "";
+    } catch (e) { return ""; }
+  })();
+  fetch("assets/archive/archive.json" + (ASSET_VER ? "?v=" + ASSET_VER : ""), { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("json " + r.status); return r.json(); })
     .then(function (data) {
       DATA = data;
