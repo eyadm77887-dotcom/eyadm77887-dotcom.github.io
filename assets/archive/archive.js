@@ -145,7 +145,7 @@
         '<div class="arch-stage__glow" aria-hidden="true"></div>' +
         '<div class="arch-stage__inner">' +
           '<div class="arch-stage__art">' +
-            '<img class="is-on" src="' + c.imageSmall + '" srcset="' + c.imageSmall + ' 420w, ' + c.image + ' 900w" sizes="(max-width: 899px) 100vw, 58vw" alt="بورتريه ' + esc(c.name) + '" width="900" height="1200" fetchpriority="high" decoding="async">' +
+            '<img class="is-on is-first" src="' + c.imageSmall + '" srcset="' + c.imageSmall + ' 420w, ' + c.image + ' 900w" sizes="(max-width: 899px) 100vw, 58vw" alt="بورتريه ' + esc(c.name) + '" width="900" height="1200" fetchpriority="high" decoding="async">' +
             '<span class="arch-stage__emblem" aria-hidden="true">' + esc(c.symbol) + "</span>" +
           "</div>" +
           '<div class="arch-stage__info">' +
@@ -198,6 +198,7 @@
       img.src = c.imageSmall;
       img.alt = "بورتريه " + c.name;
       img.classList.remove("is-on");
+      img.classList.remove("is-first");
       requestAnimationFrame(function () { img.classList.add("is-on"); });
       emblem.textContent = c.symbol;
       emblem.classList.remove("is-pop");
