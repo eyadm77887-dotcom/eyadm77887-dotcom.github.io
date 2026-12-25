@@ -568,7 +568,23 @@
    "description": "قائد مهمة في برنامج نوفاريس، نعرفه من ملفاته ورسائله.",
    "appearance": "رجل في منتصف الأربعينيات، كتفان مستقيمان، شعر قصير مشطوب بالشيب، ابتسامة صغيرة مضبوطة، زي قائد رسمي.",
    "personality": null,
-   "relationships": [],
+   "relationships": [
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -590,7 +606,23 @@
    "description": "أصغر أفراد طاقمها، وعيناها في صورتها الرسمية تنظران قليلًا إلى جانب.",
    "appearance": "امرأة في أوائل الثلاثينيات، ملامح آسيوية، شعر أسود قصير، نظرة جانبية فضولية، زي هندسي عملي.",
    "personality": null,
-   "relationships": [],
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -612,7 +644,23 @@
    "description": "منظم إلى حد الوسواس، يترك في ملفه خطة عمل مرتبة بندًا بندًا.",
    "appearance": "رجل في الأربعينيات، شعر داكن مبعثر، لحية خفيفة، نظارة ميدانية، دفتر ملاحظات وقلم في جيبه.",
    "personality": null,
-   "relationships": [],
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -634,7 +682,23 @@
    "description": "ابتسامة كاملة لا تحاول ضبطها، وتحب الطبخ لأهلها قبل كل رحلة.",
    "appearance": "امرأة في أواخر الثلاثينيات، ملامح آسيوية، شعر مربوط، رداء طبي، تعبير دافئ.",
    "personality": null,
-   "relationships": [],
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -1374,6 +1438,42 @@
    "b": "salma",
    "type": "rival",
    "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
+  },
+  {
+   "a": "adam-martin",
+   "b": "maya-kato",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "adam-martin",
+   "b": "daniel-ruiz",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "adam-martin",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "maya-kato",
+   "b": "daniel-ruiz",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "maya-kato",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "daniel-ruiz",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
   }
  ]
 }
