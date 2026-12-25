@@ -317,7 +317,7 @@
 
     ROOT.innerHTML =
       '<article class="arch-profile" style="--cc:' + c.color + '">' +
-        '<header class="arch-hero">' +
+        '<header class="arch-hero" style="--hero-img:url(&quot;' + c.image + '&quot;)">' +
           '<img class="arch-hero__bg" src="' + c.image + '" alt="بورتريه ' + esc(c.name) + '" width="900" height="1200" fetchpriority="high" decoding="async">' +
           '<div class="arch-hero__body">' +
             '<span class="arch-hero__novel">' + esc(novel.title) + " · " + esc(novel.genre) + "</span>" +
