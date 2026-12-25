@@ -39,7 +39,7 @@
   function placeholder(txt) { return '<span class="is-empty">' + esc(txt) + "</span>"; }
 
   /* ---------------- particles ---------------- */
-  var particles = { raf: 0, canvas: null, ctx: null, pts: [], w: 0, h: 0 };
+  var particles = { raf: 0, canvas: null, ctx: null, pts: [], w: 0, h: 0, io: null, paused: false };
   function startParticles() {
     var cv = document.getElementById("arch-particles");
     if (!cv) return;
@@ -48,7 +48,8 @@
     particles.ctx = cv.getContext("2d");
     resizeParticles();
     particles.pts = [];
-    for (var i = 0; i < 44; i++) {
+    var COUNT = window.innerWidth < 900 ? 16 : 28;
+    for (var i = 0; i < COUNT; i++) {
       particles.pts.push({
         x: Math.random(), y: Math.random(),
         r: .6 + Math.random() * 1.6, s: .00006 + Math.random() * .00016,
@@ -59,6 +60,7 @@
     var last = 0;
     function tick(t) {
       if (!particles.ctx) return;
+      if (document.hidden || particles.paused) { particles.raf = requestAnimationFrame(tick); return; }
       if (t - last > 32) {
         last = t;
         var ctx = particles.ctx, w = particles.w, h = particles.h;
@@ -76,8 +78,16 @@
       particles.raf = requestAnimationFrame(tick);
     }
     particles.raf = requestAnimationFrame(tick);
+    if ("IntersectionObserver" in window) {
+      if (particles.io) particles.io.disconnect();
+      particles.io = new IntersectionObserver(function (es) {
+        particles.paused = !es[0].isIntersecting;
+      }, { threshold: 0 });
+      particles.io.observe(cv);
+    }
   }
   function stopParticles() {
+    if (particles.io) { particles.io.disconnect(); particles.io = null; }
     cancelAnimationFrame(particles.raf);
     particles.raf = 0;
     particles.ctx = null;
@@ -99,7 +109,7 @@
     var portals = DATA.novels.map(function (n, i) {
       var count = charsOf(n.id).length;
       return '<button class="arch-portal" data-go="#/n/' + n.id + '" style="--pc:' + n.accent + '">' +
-        '<span class="arch-portal__art" style="background-image:url(' + "'assets/img/cover-" + n.id + ".jpg'" + ')"></span>' +
+        '<span class="arch-portal__art" data-bg="assets/img/cover-' + n.id + '.jpg"></span>' +
         '<span class="arch-portal__num">0' + (i + 1) + "</span>" +
         '<span class="arch-portal__glyph">' + (n.id === "lost" ? "L" : (n.id === "matha" ? "م" : "ح")) + "</span>" +
         '<h2 class="arch-portal__title' + (n.id === "lost" ? " arch-portal__title--lat" : "") + '">' + esc(n.title) + "</h2>" +
@@ -123,8 +133,41 @@
         '<div class="arch-portals">' + portals + "</div>" +
       "</section>";
     startParticles();
+    lazyBackgrounds();
+    pauseOffscreenAnimations();
     document.title = m.titleAr + " — عالم إياد الأدبي";
     window.scrollTo(0, 0);
+  }
+
+  /* صور البوابات تتحمّل لما تقرب من الشاشة بدل ما تتحمّل كلها مرة واحدة */
+  function lazyBackgrounds() {
+    var els = Array.prototype.slice.call(ROOT.querySelectorAll("[data-bg]"));
+    if (!els.length) return;
+    var load = function (el) {
+      var src = el.getAttribute("data-bg");
+      if (!src) return;
+      el.style.backgroundImage = "url(" + src + ")";
+      el.removeAttribute("data-bg");
+    };
+    if (!("IntersectionObserver" in window)) { els.forEach(load); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "300px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* أي أنيميشن CSS مش ظاهر على الشاشة يتوقف */
+  function pauseOffscreenAnimations() {
+    var els = Array.prototype.slice.call(ROOT.querySelectorAll(".arch-portal, .arch-stage__glow, .arch-entrance__halo"));
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("anim-paused", !e.isIntersecting);
+      });
+    }, { threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   /* ---------------- 02 المختار ---------------- */
@@ -179,6 +222,7 @@
         if (getComputedStyle(firstImg).opacity === "0") firstImg.style.opacity = "1";
       }, 700);
     }
+    document.body.classList.add("arch-roster-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
   }
@@ -475,6 +519,7 @@
     var h = (location.hash || "#/").replace(/^#/, "");
     var parts = h.split("/").filter(Boolean); // ["", "n", "hayth", "irem"]
     if (window.__archScrollTrack) { window.__archScrollTrack(); window.__archScrollTrack = null; }
+    document.body.classList.remove("arch-roster-on");
     if (parts[0] === "n" && parts[1]) return viewStage(parts[1], parts[2]);
     if (parts[0] === "c" && parts[1]) return viewProfile(parts[1]);
     if (parts[0] === "map") return viewMap(parts[1] || DATA.novels[0].id);
