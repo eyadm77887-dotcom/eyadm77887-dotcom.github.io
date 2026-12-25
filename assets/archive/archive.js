@@ -10,9 +10,9 @@
   var DATA = null;
   var byId = {};
   var state = {
-    spoiler: localStorage.getItem("arch:spoiler") !== "off",
+    spoiler: lsGet("arch:spoiler") !== "off",
     chapter: 0,
-    fav: JSON.parse(localStorage.getItem("arch:fav") || "[]"),
+    fav: lsJSON("arch:fav", []),
     scroll: {}
   };
   var TYPE_COLOR = { friend: "#5B8CFF", family: "#C9A66B", rival: "#E0574F", mystery: "#9B6BE0" };
@@ -30,11 +30,35 @@
   function charsOf(novelId) {
     return DATA.characters.filter(function (c) { return c.novel === novelId; });
   }
+  /* تخزين محلي محمي: أي فشل أو JSON بايظ ميكسرش الأرشيف */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsJSON(k, fallback) {
+    var raw = lsGet(k);
+    if (!raw) return fallback;
+    try {
+      var v = JSON.parse(raw);
+      return Array.isArray(fallback) ? (Array.isArray(v) ? v.filter(function (x) { return typeof x === "string"; }) : fallback) : (v || fallback);
+    } catch (e) { return fallback; }
+  }
+  function normAr(s) {
+    return (s == null ? "" : String(s))
+      .replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\u0624/g, "\u0648")
+      .replace(/\u0626/g, "\u064a")
+      .replace(/\s+/g, " ")
+      .toLowerCase()
+      .trim();
+  }
+
   function isFav(id) { return state.fav.indexOf(id) > -1; }
   function toggleFav(id) {
     var i = state.fav.indexOf(id);
     if (i > -1) state.fav.splice(i, 1); else state.fav.push(id);
-    localStorage.setItem("arch:fav", JSON.stringify(state.fav));
+    lsSet("arch:fav", JSON.stringify(state.fav));
   }
   function placeholder(txt) { return '<span class="is-empty">' + esc(txt) + "</span>"; }
 
@@ -206,7 +230,15 @@
           "</div>" +
         "</div>" +
         '<div class="arch-roster">' +
-          '<div class="arch-roster__label"><span>' + esc(novel.title) + "</span><span>" + list.length + " شخصية · " + (list.indexOf(c) + 1) + "</span></div>" +
+          '<div class="arch-roster__label">' +
+            '<span class="arch-roster__novel">' + esc(novel.title) + "</span>" +
+            '<span class="arch-roster__count">' + (list.indexOf(c) + 1) + " / " + list.length + "</span>" +
+            '<span class="arch-roster__acts">' +
+              '<button type="button" class="arch-mini" data-picker="search" aria-label="بحث عن شخصية">بحث</button>' +
+              '<button type="button" class="arch-mini" data-picker="filter" aria-label="تصفية الشخصيات">تصفية</button>' +
+              '<button type="button" class="arch-mini arch-mini--wide" data-picker="all" aria-label="كل الشخصيات">كل الشخصيات</button>' +
+            "</span>" +
+          "</div>" +
           '<div class="arch-roster__strip">' + chips + "</div>" +
         "</div>" +
       "</section>";
@@ -227,17 +259,20 @@
     window.scrollTo(0, 0);
   }
 
+  var swapToken = 0;
   function swapStageChar(charId) {
     var c = byId[charId];
     if (!c) return;
     var stage = ROOT.querySelector(".arch-stage");
     if (!stage) return;
+    var token = ++swapToken;
     stage.style.setProperty("--cc", c.color);
     var img = stage.querySelector(".arch-stage__art img");
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
     next.src = c.image;
     var apply = function () {
+      if (token !== swapToken) return; /* اختيار أحدث بس هو اللي بيوصل للشاشة */
       img.srcset = c.imageSmall + " 420w, " + c.image + " 900w";
       img.src = c.imageSmall;
       img.alt = "بورتريه " + c.name;
@@ -266,9 +301,9 @@
       favBtn.setAttribute("data-fav", c.id);
       favBtn.setAttribute("aria-pressed", String(isFav(c.id)));
       favBtn.textContent = isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة";
-      var label = stage.querySelector(".arch-roster__label span:last-child");
+      var label = stage.querySelector(".arch-roster__count");
       var list = charsOf(c.novel);
-      if (label) label.textContent = list.length + " شخصية · " + (list.indexOf(c) + 1);
+      if (label) label.textContent = (list.indexOf(c) + 1) + " / " + list.length;
       Array.prototype.forEach.call(stage.querySelectorAll(".arch-chip"), function (b) {
         b.setAttribute("aria-current", String(b.getAttribute("data-char") === c.id));
       });
@@ -536,6 +571,85 @@
     return viewEntrance();
   }
 
+  /* ---------------- البحث والتصفية وكل الشخصيات ---------------- */
+  var picker = { q: "", novel: "all", role: "all", fav: false };
+
+  function pickerResults() {
+    var q = normAr(picker.q);
+    return DATA.characters.filter(function (c) {
+      if (picker.novel !== "all" && c.novel !== picker.novel) return false;
+      if (picker.role !== "all" && (c.role || "") !== picker.role) return false;
+      if (picker.fav && !isFav(c.id)) return false;
+      if (!q) return true;
+      var hay = normAr([c.name, c.title, c.role, (novelOf(c.novel) || {}).title].join(" "));
+      return hay.indexOf(q) > -1;
+    });
+  }
+
+  function renderPicker() {
+    var box = ROOT.querySelector(".arch-picker");
+    if (!box) return;
+    var list = pickerResults();
+    var grid = box.querySelector(".arch-picker__grid");
+    grid.innerHTML = list.length
+      ? list.map(function (c) {
+          return '<button type="button" class="arch-pcard" data-pick="' + c.id + '">' +
+            '<span class="arch-pcard__ph"><img src="' + c.thumb + '" alt="" width="96" height="96" loading="lazy" decoding="async"></span>' +
+            '<span class="arch-pcard__n">' + esc(c.name) + "</span>" +
+            '<span class="arch-pcard__r">' + esc(c.role || "") + "</span>" +
+            '<span class="arch-pcard__nov">' + esc((novelOf(c.novel) || {}).title || "") + "</span></button>";
+        }).join("")
+      : '<div class="arch-picker__empty"><p>مفيش شخصية بالاسم ده.</p>' +
+        '<button type="button" class="arch-btn" data-picker-reset>امسح البحث والتصفية</button></div>';
+    box.querySelector(".arch-picker__count").textContent = list.length + " من " + DATA.characters.length + " شخصية";
+    Array.prototype.forEach.call(box.querySelectorAll("[data-f]"), function (b) {
+      var k = b.getAttribute("data-f"), v = b.getAttribute("data-v");
+      var on = k === "fav" ? picker.fav : picker[k] === v;
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  function openPicker(mode) {
+    closePicker();
+    var roles = [];
+    DATA.characters.forEach(function (c) { if (c.role && roles.indexOf(c.role) < 0) roles.push(c.role); });
+    var box = document.createElement("div");
+    box.className = "arch-picker";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "كل الشخصيات");
+    box.innerHTML =
+      '<div class="arch-picker__sheet">' +
+        '<div class="arch-picker__top">' +
+          '<input type="search" class="arch-picker__input" placeholder="ابحث باسم الشخصية أو الرواية" aria-label="بحث" autocomplete="off">' +
+          '<button type="button" class="arch-picker__close" data-picker-close aria-label="إغلاق">✕</button>' +
+        "</div>" +
+        '<div class="arch-picker__filters" role="group" aria-label="تصفية">' +
+          '<button type="button" data-f="novel" data-v="all">كل الروايات</button>' +
+          DATA.novels.map(function (n) { return '<button type="button" data-f="novel" data-v="' + n.id + '">' + esc(n.title) + "</button>"; }).join("") +
+          '<button type="button" data-f="fav">★ المفضلة</button>' +
+          roles.map(function (r) { return '<button type="button" data-f="role" data-v="' + esc(r) + '">' + esc(r) + "</button>"; }).join("") +
+        "</div>" +
+        '<p class="arch-picker__count" aria-live="polite"></p>' +
+        '<div class="arch-picker__grid"></div>' +
+      "</div>";
+    ROOT.appendChild(box);
+    document.documentElement.style.overflow = "hidden";
+    renderPicker();
+    if (mode === "search" || mode === "filter") {
+      var inp = box.querySelector(".arch-picker__input");
+      try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+    }
+    var sheet = box.querySelector(".arch-picker__sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+
+  function closePicker() {
+    var box = ROOT.querySelector(".arch-picker");
+    if (box) box.remove();
+    document.documentElement.style.overflow = "";
+  }
+
   /* ---------------- الأحداث العامة ---------------- */
   function syncSpoilerBtn() {
     var b = document.querySelector("[data-spoiler-toggle]");
@@ -543,6 +657,31 @@
   }
 
   document.addEventListener("click", function (e) {
+    var pickBtn = e.target.closest("[data-picker]");
+    if (pickBtn) { openPicker(pickBtn.getAttribute("data-picker")); return; }
+    if (e.target.closest("[data-picker-close]")) { closePicker(); return; }
+    if (e.target.closest("[data-picker-reset]")) { picker = { q: "", novel: "all", role: "all", fav: false }; var bi = ROOT.querySelector(".arch-picker__input"); if (bi) bi.value = ""; renderPicker(); return; }
+    var fbtn = e.target.closest("[data-f]");
+    if (fbtn) {
+      var k = fbtn.getAttribute("data-f"), v = fbtn.getAttribute("data-v");
+      if (k === "fav") picker.fav = !picker.fav;
+      else if (k === "novel") picker.novel = picker.novel === v && v !== "all" ? "all" : v;
+      else picker.role = picker.role === v ? "all" : v;
+      renderPicker();
+      return;
+    }
+    var pick = e.target.closest("[data-pick]");
+    if (pick) {
+      var id = pick.getAttribute("data-pick");
+      var target = byId[id];
+      closePicker();
+      if (target) {
+        if (ROOT.querySelector(".arch-stage")) swapStageChar(id);
+        else location.hash = "#/n/" + target.novel + "/" + id;
+      }
+      return;
+    }
+    if (e.target.closest(".arch-picker") && !e.target.closest(".arch-picker__sheet")) { closePicker(); return; }
     var go = e.target.closest("[data-go]");
     if (go) { location.hash = go.getAttribute("data-go"); return; }
     var chip = e.target.closest("[data-char]");
@@ -571,8 +710,16 @@
     }
   });
 
+  document.addEventListener("input", function (e) {
+    if (e.target.classList && e.target.classList.contains("arch-picker__input")) {
+      picker.q = e.target.value;
+      renderPicker();
+    }
+  });
   document.addEventListener("keydown", function (e) {
-    if (e.target.matches("input, select, textarea")) return;
+    if (e.key === "Escape") { if (ROOT.querySelector(".arch-picker")) { closePicker(); e.preventDefault(); return; } }
+    if (e.target.matches("input, select, textarea, [contenteditable]")) return;
+    if (e.target.closest("button, a")) return;
     var stage = ROOT.querySelector(".arch-stage");
     if (!stage) return;
     var list = Array.prototype.slice.call(stage.querySelectorAll(".arch-chip"));

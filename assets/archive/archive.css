@@ -187,7 +187,7 @@
 .arch-stage__art img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center top;
-  opacity: 0; transform: scale(1.04); transition: opacity .7s var(--arch-ease), transform 1.6s var(--arch-ease);
+  opacity: 0; transform: scale(1.035); transition: opacity .32s var(--arch-ease), transform .45s var(--arch-ease);
 }
 .arch-stage__art img.is-on { opacity: 1; transform: scale(1); }
 /* first stage image shows at once, no fade, so nothing waits on a transition */
@@ -247,12 +247,25 @@
   background: linear-gradient(180deg, rgba(5,7,12,0), rgba(5,7,12,.92) 40%);
 }
 .arch-roster__label {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   font-size: .74rem; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px;
 }
+.arch-roster__novel { color: var(--text); }
+.arch-roster__count { color: var(--muted); }
+.arch-roster__acts { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.arch-mini {
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  font-family: var(--font-body); font-size: .72rem; color: var(--text);
+  background: #11151E; border: 1px solid var(--line-soft); border-radius: 999px;
+  padding: 6px 11px; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.arch-mini:hover { border-color: var(--gold); color: var(--gold); }
+.arch-mini:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .arch-roster__strip {
   display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
 }
 .arch-roster__strip::-webkit-scrollbar { display: none; }
 .arch-chip {
@@ -516,3 +529,63 @@
 .arch-map__note { position: relative; z-index: 3; margin: 0 auto 6px; max-width: min(92%, 560px);
   text-align: center; font-size: .82rem; color: var(--muted); min-height: 0; }
 .arch-map__note:empty { display: none; }
+
+
+/* ---------- البحث والتصفية: كل الشخصيات ---------- */
+.arch-picker {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(4, 6, 10, .72);
+  animation: archFade .18s var(--arch-ease);
+}
+.arch-picker__sheet {
+  width: 100%; max-height: 86svh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #0B0F16; border: 1px solid var(--line-soft); border-bottom: 0;
+  border-radius: 18px 18px 0 0; padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  animation: archSheet .24s var(--arch-ease);
+}
+.arch-picker__top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.arch-picker__input {
+  flex: 1; min-width: 0; font-family: var(--font-body); font-size: .95rem;
+  color: var(--text); background: #11151E; border: 1px solid var(--line-soft);
+  border-radius: 999px; padding: 10px 16px; outline: none;
+}
+.arch-picker__input:focus { border-color: var(--gold); }
+.arch-picker__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.arch-picker__close {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  background: #11151E; border: 1px solid var(--line-soft); color: var(--text); font-size: .95rem;
+}
+.arch-picker__filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.arch-picker__filters::-webkit-scrollbar { display: none; }
+.arch-picker__filters button {
+  flex: none; white-space: nowrap; font-family: var(--font-body); font-size: .76rem;
+  color: var(--muted); background: none; border: 1px solid var(--line-soft);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.arch-picker__filters button[aria-pressed="true"] { color: #0B0F16; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+.arch-picker__count { font-size: .76rem; color: var(--muted); margin: 4px 2px 10px; }
+.arch-picker__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.arch-pcard {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: #10141C; border: 1px solid var(--line-soft); border-radius: 14px;
+  padding: 10px 6px; cursor: pointer; color: var(--text); text-align: center;
+}
+.arch-pcard:active { transform: scale(.98); }
+.arch-pcard__ph { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #0B1018; border: 1px solid var(--line-soft); }
+.arch-pcard__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.arch-pcard__n { font-family: var(--font-body); font-size: .82rem; margin-top: 4px; }
+.arch-pcard__r { font-size: .68rem; color: var(--gold-soft); }
+.arch-pcard__nov { font-size: .64rem; color: var(--muted); }
+.arch-picker__empty { grid-column: 1 / -1; text-align: center; padding: 18px 0 8px; color: var(--muted); }
+.arch-picker__empty p { margin: 0 0 12px; }
+@keyframes archFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes archSheet { from { transform: translateY(18px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 900px) {
+  .arch-picker { align-items: center; }
+  .arch-picker__sheet { max-width: 760px; border-radius: 18px; border-bottom: 1px solid var(--line-soft); max-height: 80vh; }
+  .arch-picker__grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-picker, .arch-picker__sheet { animation: none; }
+}
