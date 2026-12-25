@@ -389,7 +389,7 @@
 .spoiler__cover span { display: block; font-size: .74rem; color: var(--muted); }
 
 /* ---------- 04 خريطة العلاقات ---------- */
-.arch-map { position: relative; height: calc(100svh - var(--nav-h) - 53px); background: radial-gradient(80% 70% at 50% 20%, #0B1020, #05070C 75%); overflow: hidden; }
+.arch-map { position: relative; margin-top: var(--nav-h); height: calc(100svh - var(--nav-h) * 2 - 53px); background: radial-gradient(80% 70% at 50% 20%, #0B1020, #05070C 75%); overflow: hidden; }
 .arch-map svg { width: 100%; height: 100%; touch-action: none; display: block; }
 .arch-map__hint { max-width: calc(100% - 28px); }
 .arch-map__legend {
@@ -447,7 +447,7 @@
   .arch-stage__inner { grid-template-columns: minmax(0, 1fr) minmax(360px, 42%); align-items: stretch; }
   .arch-stage__art { min-height: calc(100svh - var(--nav-h) - 53px); }
   /* على الديسكتوب: البورتريه كامل زي الكارت، مع مسافة فوق الراس */
-  .arch-stage__art img { top: 26px; height: calc(100% - 26px); object-fit: contain; object-position: center top; }
+  .arch-stage__art img[width][height] { top: 26px; height: calc(100% - 26px); object-fit: contain; object-position: center top; }
   .arch-stage__art::after {
     background: linear-gradient(90deg, #05070C 0%, rgba(5,7,12,.2) 22%, rgba(5,7,12,0) 55%, rgba(5,7,12,.55) 100%),
                 linear-gradient(180deg, rgba(5,7,12,.5), transparent 30%, rgba(5,7,12,.2) 80%);
@@ -588,6 +588,73 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .arch-picker, .arch-picker__sheet { animation: none; }
+}
+
+/* ---------- خريطة العلاقات: شبكة متمركزة على الشخصية ---------- */
+.arch-map__top {
+  position: absolute; inset-inline: 0; top: 0; z-index: 4; pointer-events: none;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 12px 14px 24px;
+  background: linear-gradient(180deg, rgba(5,7,12,.94), rgba(5,7,12,0));
+}
+.arch-map__top > * { pointer-events: auto; }
+.arch-map__title { display: flex; flex-direction: column; gap: 1px; }
+.arch-map__title span { font-family: var(--font-body); font-size: 1rem; color: var(--text); }
+.arch-map__title b { font-weight: 400; font-size: .68rem; color: var(--gold-soft); letter-spacing: .06em; }
+.arch-map__toggle {
+  font-family: var(--font-body); font-size: .76rem; color: var(--text);
+  background: rgba(17,21,30,.92); border: 1px solid var(--line-soft); border-radius: 999px;
+  padding: 7px 13px; cursor: pointer; white-space: nowrap;
+}
+.arch-map__toggle[aria-pressed="true"] { color: #0B0F16; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+.arch-map__legend {
+  position: absolute; inset-inline-start: 12px; bottom: 12px; top: auto; z-index: 4; pointer-events: none;
+  max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; gap: 10px;
+  padding: 7px 11px; border-radius: 12px; border: 1px solid var(--line-soft);
+  background: rgba(5,7,12,.72); font-size: .7rem; color: var(--muted);
+}
+.arch-map__tools {
+  position: absolute; inset-inline-end: 12px; top: 50%; bottom: auto; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px; z-index: 5;
+}
+.arch-map__tools button {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-soft);
+  background: rgba(5,7,12,.85); color: var(--text); font-size: 1rem; display: grid; place-items: center; cursor: pointer;
+}
+.arch-map__tools button:active { border-color: var(--gold); color: var(--gold); }
+.arch-map__panel {
+  position: absolute; z-index: 6; inset-inline: 12px; bottom: 12px; max-width: 440px; margin-inline: auto;
+  padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line-soft);
+  background: rgba(9,12,18,.95); box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  animation: archFade .18s var(--arch-ease);
+}
+.arch-map__panel[hidden] { display: none; }
+.arch-map__phead { display: flex; align-items: center; gap: 10px; }
+.arch-map__phead img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-soft); }
+.arch-map__phead b { display: block; font-family: var(--font-body); font-size: 1rem; color: var(--text); }
+.arch-map__phead span { display: block; font-size: .72rem; color: var(--muted); }
+.arch-map__rel { display: flex; align-items: center; gap: 6px; margin: 9px 0 0; font-size: .78rem; color: var(--text); }
+.arch-map__rel i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.arch-map__note-line { margin: 5px 0 0; font-size: .76rem; color: var(--muted); line-height: 1.7; }
+.arch-map__reveal {
+  font-family: var(--font-body); font-size: .74rem; color: var(--gold);
+  background: none; border: 1px dashed var(--line-soft); border-radius: 9px; padding: 5px 10px; cursor: pointer;
+}
+.arch-map__pacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.arch-map__pacts .arch-btn { padding: 7px 14px; font-size: .78rem; }
+.map-node .halo { fill: rgba(198,165,106,.05); }
+.map-node.is-focus .halo { fill: rgba(198,165,106,.13); }
+.map-node.is-sel circle.ring { stroke-width: 3; }
+.map-node { transition: opacity .25s; }
+.map-link__label {
+  font-family: var(--font-body); text-anchor: middle; dominant-baseline: middle;
+  paint-order: stroke; stroke: #05070C; stroke-width: 10px; stroke-linejoin: round; opacity: .95;
+}
+.map-link.is-hi { opacity: .95; stroke-width: 2.2; }
+.map-link.is-dim { opacity: .12; }
+@media (max-width: 560px) {
+  .arch-map__legend { font-size: .66rem; gap: 8px; }
+  .arch-map__tools button { width: 34px; height: 34px; }
 }
 
 /* ---------- الموبايل: البورتريه كامل من غير أي قص ---------- */

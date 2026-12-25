@@ -223,7 +223,7 @@
             '<div class="arch-stage__cta">' +
               '<button class="arch-btn arch-btn--solid" data-go="#/c/' + c.id + '">افتح الملف الكامل' +
                 '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-              '<button class="arch-btn" data-go="#/map/' + novel.id + '">خريطة العلاقات</button>' +
+              '<button class="arch-btn" data-go="#/map/' + novel.id + "/" + c.id + '">خريطة العلاقات</button>' +
               '<button class="arch-btn" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' +
                 (isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة") + "</button>" +
             "</div>" +
@@ -402,7 +402,7 @@
         '<section class="arch-sec reveal"><div class="arch-sec__head"><span class="arch-sec__n">07</span><h2 class="arch-sec__h">تنقّل</h2></div>' +
           '<div class="arch-stage__cta">' +
             '<a class="arch-btn" href="#/n/' + novel.id + "/" + c.id + '">رجوع إلى الاختيار</a>' +
-            '<a class="arch-btn" href="#/map/' + novel.id + '">خريطة العلاقات</a>' +
+            '<a class="arch-btn" href="#/map/' + novel.id + "/" + c.id + '">خريطة العلاقات</a>' +
             '<a class="arch-btn" href="world-' + novel.id + '.html">صفحة العالم</a>' +
             '<button class="arch-btn" data-fav="' + c.id + '" aria-pressed="' + isFav(c.id) + '">' + (isFav(c.id) ? "★ في المفضلة" : "☆ أضف للمفضلة") + "</button>" +
           "</div>" +
@@ -437,125 +437,358 @@
   }
 
   /* ---------------- 04 خريطة العلاقات ---------------- */
-  function viewMap(novelId) {
+  function relsOf(id) {
+    return DATA.relationships.filter(function (r) { return r.a === id || r.b === id; });
+  }
+  function otherEnd(r, id) { return r.a === id ? r.b : r.a; }
+  function pairRel(a, b) {
+    for (var i = 0; i < DATA.relationships.length; i++) {
+      var r = DATA.relationships[i];
+      if ((r.a === a && r.b === b) || (r.b === a && r.a === b)) return r;
+    }
+    return null;
+  }
+
+  function viewMap(novelId, focusId) {
     stopParticles();
+    if (state.mapTeardown) { state.mapTeardown(); state.mapTeardown = null; }
     var novel = novelOf(novelId);
     var list = charsOf(novel.id);
-    var narrow = window.innerWidth < 900;
-    var W = narrow ? 640 : 1000, H = narrow ? 820 : 700;
-    var cx = W / 2, cy = H / 2;
-    /* دائرة على الموبايل، وشكل بيضاوي على الديسكتوب عشان الرسم يملا الشاشة */
-    var RX = narrow ? 270 : 380, RY = narrow ? 270 : 230;
-    var pos = {};
-    list.forEach(function (c, i) {
-      var a = (i / list.length) * Math.PI * 2 - Math.PI / 2;
-      pos[c.id] = { x: cx + Math.cos(a) * RX, y: cy + Math.sin(a) * RY };
-    });
-    var links = DATA.relationships.filter(function (r) { return pos[r.a] && pos[r.b]; }).map(function (r) {
-      var p1 = pos[r.a], p2 = pos[r.b];
-      return '<line class="map-link" data-a="' + r.a + '" data-b="' + r.b + '" x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + TYPE_COLOR[r.type] + '"><title>' + esc(TYPE_LABEL[r.type]) + " — " + esc(r.note) + "</title></line>";
-    }).join("");
-    var NR = narrow ? 44 : 34, IR = narrow ? 37 : 28, FS = narrow ? 19 : 11;
-    var nodes = list.map(function (c) {
-      var p = pos[c.id];
-      return '<g class="map-node" data-id="' + c.id + '" transform="translate(' + p.x + ',' + p.y + ')">' +
-        '<circle class="ring" r="' + NR + '" stroke="' + c.color + '"></circle>' +
-        '<clipPath id="clip-' + c.id + '"><circle r="' + IR + '"></circle></clipPath>' +
-        '<image href="' + c.thumb + '" x="-' + IR + '" y="-' + IR + '" width="' + (IR * 2) + '" height="' + (IR * 2) + '" clip-path="url(#clip-' + c.id + ')" preserveAspectRatio="xMidYMid slice"></image>' +
-        '<text y="' + (NR + 18) + '" style="font-size:' + FS + 'px">' + esc(c.name) + "</text></g>";
-    }).join("");
+    var revealed = {};
+    var mode = "focus";
+    var focus = (focusId && byId[focusId] && byId[focusId].novel === novel.id) ? byId[focusId] : null;
+    if (!focus) {
+      var wired = list.filter(function (c) { return relsOf(c.id).length; });
+      focus = wired[0] || list[0];
+    }
+    if (!focus) {
+      ROOT.innerHTML = '<section class="arch-map"><p class="arch-map__note">لا توجد شخصيات في هذه الرواية.</p></section>';
+      return;
+    }
 
     ROOT.innerHTML =
-      '<section class="arch-map">' +
-        '<svg viewBox="' + (cx - RX - (narrow ? 40 : 80)) + " " + (cy - RY - 130) + " " + (RX * 2 + (narrow ? 80 : 160)) + " " + (RY * 2 + 240) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة علاقات شخصيات ' + esc(novel.title) + '">' +
-          '<g id="map-view">' + links + nodes + "</g>" +
+      '<section class="arch-map" data-mode="focus">' +
+        '<div class="arch-map__top">' +
+          '<div class="arch-map__title"><span>' + esc(novel.title) + '</span><b id="map-mode-name">عرض متمركز</b></div>' +
+          '<button type="button" class="arch-map__toggle" data-map-mode aria-pressed="false">الشبكة الكاملة</button>' +
+        "</div>" +
+        '<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة علاقات شخصيات ' + esc(novel.title) + '">' +
+          '<g id="map-view"></g>' +
         "</svg>" +
-        '<div class="arch-map__note" id="map-note">' + (links ? "" : "لا توجد علاقات موثّقة في النص لهذه الرواية.") + "</div>" +
-        '<div class="arch-map__hint">اضغط على شخصية لإبراز علاقاتها · اسحب للتحريك · اقرص للتكبير</div>' +
         '<div class="arch-map__legend">' +
           Object.keys(TYPE_LABEL).map(function (k) {
             return '<span><i style="background:' + TYPE_COLOR[k] + '"></i>' + TYPE_LABEL[k] + "</span>";
           }).join("") +
         "</div>" +
-        '<div class="arch-map__tools"><button type="button" data-zoom="in" aria-label="تكبير">+</button><button type="button" data-zoom="out" aria-label="تصغير">−</button><button type="button" data-zoom="reset" aria-label="إعادة">⟲</button></div>' +
+        '<div class="arch-map__tools">' +
+          '<button type="button" data-zoom="in" aria-label="تكبير">+</button>' +
+          '<button type="button" data-zoom="out" aria-label="تصغير">−</button>' +
+          '<button type="button" data-zoom="reset" aria-label="إعادة ضبط">⟲</button>' +
+        "</div>" +
+        '<aside class="arch-map__panel" hidden aria-live="polite"></aside>' +
       "</section>";
 
     var svg = ROOT.querySelector("svg");
     var g = ROOT.querySelector("#map-view");
+    var panel = ROOT.querySelector(".arch-map__panel");
     var view = { x: 0, y: 0, k: 1 };
+    var selected = null;
+    var pos = {}, radii = {}, box = { W: 1000, H: 1000 }, S = 1;
+
+    function metrics() {
+      var r = svg.getBoundingClientRect();
+      var W = 1000;
+      var H = Math.max(700, Math.min(1900, Math.round(W * (r.height / Math.max(1, r.width)))));
+      S = r.width < 560 ? 1.3 : 1;
+      return { W: W, H: H };
+    }
     function applyView() {
       g.setAttribute("transform", "translate(" + view.x + " " + view.y + ") scale(" + view.k + ")");
     }
-    function zoom(f, ox, oy) {
-      var k2 = Math.min(3, Math.max(.6, view.k * f));
-      if (ox == null) { ox = W / 2; oy = H / 2; }
-      view.x = ox - (ox - view.x) * (k2 / view.k);
-      view.y = oy - (oy - view.y) * (k2 / view.k);
+    function scaleOf() {
+      var m = svg.getScreenCTM();
+      return m ? Math.hypot(m.a, m.b) || 1 : 1;
+    }
+    function toUser(cx, cy) {
+      var pt = svg.createSVGPoint();
+      pt.x = cx; pt.y = cy;
+      var m = svg.getScreenCTM();
+      return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
+    }
+
+    function layout() {
+      box = metrics();
+      svg.setAttribute("viewBox", "0 0 " + box.W + " " + box.H);
+      var cx = box.W / 2, cy = box.H / 2;
+      var rx = 320, ry = Math.min(box.H * 0.32, 600);
+      pos = {}; radii = {};
+      if (mode === "overview") {
+        /* شبكة مرتبة: المرتبطون أولًا في مجموعات، ثم المنفردون — أسهل في القراءة من دايرة مزنوقة */
+        var wiredIds = [], looseIds = [];
+        list.forEach(function (c) { (relsOf(c.id).length ? wiredIds : looseIds).push(c.id); });
+        var order = [];
+        DATA.relationships.forEach(function (r) {
+          if (wiredIds.indexOf(r.a) > -1 && order.indexOf(r.a) < 0) order.push(r.a);
+          if (wiredIds.indexOf(r.b) > -1 && order.indexOf(r.b) < 0) order.push(r.b);
+        });
+        wiredIds.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+        var all = order.concat(looseIds);
+        var n0 = all.length;
+        var cols = Math.max(2, Math.min(5, Math.round(Math.sqrt(n0 * box.W / box.H))));
+        var rows = Math.ceil(n0 / cols);
+        var y0 = box.H * 0.1, y1 = box.H * 0.9;
+        var cw = box.W / cols, ch = (y1 - y0) / rows;
+        all.forEach(function (id, i) {
+          var r0 = Math.floor(i / cols), c0 = i % cols;
+          var rowCount = Math.min(cols, n0 - r0 * cols);
+          var offset = (cols - rowCount) * cw / 2;
+          pos[id] = { x: offset + cw * c0 + cw / 2, y: y0 + ch * r0 + ch / 2 };
+          radii[id] = { out: 44 * S, img: 36 * S };
+        });
+        return;
+      }
+      var nb = [];
+      relsOf(focus.id).forEach(function (r) {
+        var o = byId[otherEnd(r, focus.id)];
+        if (o && o.novel === novel.id && nb.indexOf(o) < 0) nb.push(o);
+      });
+      pos[focus.id] = { x: cx, y: cy };
+      radii[focus.id] = { out: 86 * S, img: 72 * S };
+      var n = nb.length;
+      var rr = n <= 1 ? 0.72 : 1;
+      nb.forEach(function (c, i) {
+        var a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        pos[c.id] = { x: cx + Math.cos(a) * rx * rr, y: cy + Math.sin(a) * ry * rr };
+        radii[c.id] = { out: 56 * S, img: 45 * S };
+      });
+    }
+
+    function edgeList() {
+      var out = [];
+      DATA.relationships.forEach(function (r) {
+        if (!pos[r.a] || !pos[r.b]) return;
+        if (mode === "overview" || r.a === focus.id || r.b === focus.id) out.push(r);
+      });
+      return out;
+    }
+
+    function draw() {
+      layout();
+      var es = edgeList();
+      var labels = mode === "focus" && es.length <= 7;
+      var html = "";
+      es.forEach(function (r) {
+        var p1 = pos[r.a], p2 = pos[r.b];
+        html += '<line class="map-link" data-a="' + r.a + '" data-b="' + r.b + '" x1="' + p1.x + '" y1="' + p1.y +
+          '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + (TYPE_COLOR[r.type] || "#8A8F9B") + '"></line>';
+      });
+      if (labels) {
+        es.forEach(function (r) {
+          var p1 = pos[r.a], p2 = pos[r.b];
+          var mx = p1.x + (p2.x - p1.x) * 0.5, my = p1.y + (p2.y - p1.y) * 0.5;
+          html += '<text class="map-link__label" x="' + mx + '" y="' + my + '" style="font-size:' + Math.round(34 * S) + 'px" fill="' + (TYPE_COLOR[r.type] || "#8A8F9B") + '">' +
+            esc(TYPE_LABEL[r.type] || "") + "</text>";
+        });
+      }
+      Object.keys(pos).forEach(function (id) {
+        var c = byId[id];
+        if (!c) return;
+        var p = pos[id], rr = radii[id];
+        var isF = id === focus.id;
+        html += '<g class="map-node' + (isF ? " is-focus" : "") + '" data-id="' + id + '" transform="translate(' + p.x + "," + p.y + ')">' +
+          '<circle class="halo" r="' + (rr.out + 14 * S) + '"></circle>' +
+          '<circle class="ring" r="' + rr.out + '" stroke="' + c.color + '"></circle>' +
+          '<clipPath id="mclip-' + id + '"><circle r="' + rr.img + '"></circle></clipPath>' +
+          '<image href="' + c.thumb + '" x="-' + rr.img + '" y="-' + rr.img + '" width="' + rr.img * 2 + '" height="' + rr.img * 2 +
+            '" clip-path="url(#mclip-' + id + ')" preserveAspectRatio="xMidYMid slice"></image>' +
+          '<text y="' + (rr.out + 32 * S) + '" style="font-size:' + Math.round((mode === "overview" ? 27 : 30) * S) + 'px">' + esc(c.name) + "</text>" +
+        "</g>";
+      });
+      g.innerHTML = html;
+      applyView();
+      paint();
+    }
+
+    function neighbours(id) {
+      var s = {};
+      relsOf(id).forEach(function (r) { s[otherEnd(r, id)] = 1; });
+      return s;
+    }
+    function paint() {
+      var nb = selected ? neighbours(selected) : null;
+      Array.prototype.forEach.call(g.querySelectorAll(".map-node"), function (n) {
+        var id = n.getAttribute("data-id");
+        n.classList.toggle("is-sel", id === selected);
+        n.classList.toggle("is-dim", !!selected && id !== selected && !(nb && nb[id]));
+      });
+      Array.prototype.forEach.call(g.querySelectorAll(".map-link"), function (l) {
+        var on = !!selected && (l.getAttribute("data-a") === selected || l.getAttribute("data-b") === selected);
+        l.classList.toggle("is-hi", on);
+        l.classList.toggle("is-dim", !!selected && !on);
+      });
+    }
+
+    function panelFor(id) {
+      if (!id || !byId[id]) { panel.hidden = true; panel.innerHTML = ""; return; }
+      var c = byId[id];
+      var rel = (mode === "focus" && id !== focus.id) ? pairRel(focus.id, id) : null;
+      var all = relsOf(id);
+      var relHtml = "";
+      if (rel) {
+        relHtml = '<p class="arch-map__rel"><i style="background:' + (TYPE_COLOR[rel.type] || "#8A8F9B") + '"></i>' +
+          esc(TYPE_LABEL[rel.type] || "") + " مع " + esc(focus.name) + "</p>";
+        if (rel.note) {
+          relHtml += (state.spoiler && !revealed[id])
+            ? '<p class="arch-map__note-line"><button type="button" class="arch-map__reveal" data-map-reveal="' + id + '">الملاحظة مخفية لحد ما تكشفها</button></p>'
+            : '<p class="arch-map__note-line">' + esc(rel.note) + "</p>";
+        }
+      } else if (!all.length) {
+        relHtml = '<p class="arch-map__note-line">لا توجد علاقات موثّقة في النص لهذه الشخصية.</p>';
+      } else {
+        relHtml = '<p class="arch-map__rel">' + all.length + " علاقة موثّقة في النص</p>";
+      }
+      panel.hidden = false;
+      panel.innerHTML =
+        '<div class="arch-map__phead"><img src="' + c.thumb + '" alt="" width="44" height="44" loading="lazy" decoding="async">' +
+          "<div><b>" + esc(c.name) + "</b><span>" + esc(c.title || "") + "</span></div></div>" +
+        relHtml +
+        '<div class="arch-map__pacts">' +
+          '<a class="arch-btn arch-btn--solid" href="#/c/' + c.id + '">افتح الملف الكامل</a>' +
+          (mode === "focus" && id === focus.id ? "" : '<button type="button" class="arch-btn" data-focus="' + c.id + '">تمركز هنا</button>') +
+        "</div>";
+    }
+
+    function select(id) {
+      selected = id;
+      paint();
+      panelFor(id);
+    }
+
+    function zoomAt(f, p) {
+      var k2 = Math.min(3.2, Math.max(0.55, view.k * f));
+      if (Math.abs(k2 - view.k) < 0.0001) return;
+      view.x = p.x - (p.x - view.x) * (k2 / view.k);
+      view.y = p.y - (p.y - view.y) * (k2 / view.k);
       view.k = k2;
       applyView();
     }
-    var drag = null;
-    svg.addEventListener("pointerdown", function (e) {
-      drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
-      svg.setPointerCapture(e.pointerId);
-    });
-    svg.addEventListener("pointermove", function (e) {
+    function hitTest(p) {
+      var x = (p.x - view.x) / view.k, y = (p.y - view.y) / view.k;
+      var best = null, bestD = 1e9;
+      Object.keys(pos).forEach(function (id) {
+        var q = pos[id], rr = radii[id];
+        var d = Math.sqrt((x - q.x) * (x - q.x) + (y - q.y) * (y - q.y));
+        if (d <= rr.out + 16 * S && d < bestD) { best = id; bestD = d; }
+      });
+      return best;
+    }
+
+    var pointers = {}, drag = null, pinch = null, tap = null;
+    function down(e) {
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      var ids = Object.keys(pointers);
+      if (ids.length === 1) {
+        tap = { x: e.clientX, y: e.clientY, t: Date.now(), moved: 0 };
+        drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+      } else if (ids.length === 2) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        pinch = {
+          d0: Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)) || 1,
+          k0: view.k, m0: toUser((a.x + b.x) / 2, (a.y + b.y) / 2), vx: view.x, vy: view.y
+        };
+        drag = null; tap = null;
+      }
+    }
+    function move(e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pointers);
+      if (ids.length >= 2 && pinch) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        var d = Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)) || 1;
+        var m = toUser((a.x + b.x) / 2, (a.y + b.y) / 2);
+        var k2 = Math.min(3.2, Math.max(0.55, pinch.k0 * (d / pinch.d0)));
+        view.k = k2;
+        view.x = m.x - (pinch.m0.x - pinch.vx) * (k2 / pinch.k0);
+        view.y = m.y - (pinch.m0.y - pinch.vy) * (k2 / pinch.k0);
+        applyView();
+        return;
+      }
       if (!drag) return;
-      var r = svg.getBoundingClientRect();
-      view.x = drag.vx + (e.clientX - drag.x) * (W / r.width);
-      view.y = drag.vy + (e.clientY - drag.y) * (H / r.height);
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (tap) tap.moved = Math.max(tap.moved, Math.sqrt(dx * dx + dy * dy));
+      var s = scaleOf();
+      view.x = drag.vx + dx / s;
+      view.y = drag.vy + dy / s;
       applyView();
-    });
-    svg.addEventListener("pointerup", function () { drag = null; });
-    svg.addEventListener("pointercancel", function () { drag = null; });
+    }
+    function up(e) {
+      var p = pointers[e.pointerId];
+      delete pointers[e.pointerId];
+      try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (Object.keys(pointers).length < 2) pinch = null;
+      if (Object.keys(pointers).length === 0) {
+        if (tap && p && tap.moved < 12 && Date.now() - tap.t < 800) select(hitTest(toUser(e.clientX, e.clientY)));
+        tap = null; drag = null;
+      }
+    }
+    svg.addEventListener("pointerdown", down);
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerup", up);
+    svg.addEventListener("pointercancel", up);
     svg.addEventListener("wheel", function (e) {
       e.preventDefault();
-      var r = svg.getBoundingClientRect();
-      zoom(e.deltaY < 0 ? 1.12 : .89, (e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height));
+      zoomAt(e.deltaY < 0 ? 1.15 : 0.87, toUser(e.clientX, e.clientY));
     }, { passive: false });
 
     ROOT.querySelector(".arch-map__tools").addEventListener("click", function (e) {
       var b = e.target.closest("[data-zoom]");
       if (!b) return;
-      var k = b.getAttribute("data-zoom");
-      if (k === "reset") { view = { x: 0, y: 0, k: 1 }; applyView(); }
-      else zoom(k === "in" ? 1.25 : .8);
+      var kind = b.getAttribute("data-zoom");
+      var r = svg.getBoundingClientRect();
+      if (kind === "reset") { view = { x: 0, y: 0, k: 1 }; applyView(); }
+      else zoomAt(kind === "in" ? 1.25 : 0.8, toUser(r.left + r.width / 2, r.top + r.height / 2));
     });
 
-    var selected = null;
-    function highlight(id) {
-      selected = id;
-      Array.prototype.forEach.call(ROOT.querySelectorAll(".map-node"), function (n) {
-        n.classList.toggle("is-dim", !!id && n.getAttribute("data-id") !== id && !isNeighbour(id, n.getAttribute("data-id")));
-      });
-      Array.prototype.forEach.call(ROOT.querySelectorAll(".map-link"), function (l) {
-        var on = !!id && (l.getAttribute("data-a") === id || l.getAttribute("data-b") === id);
-        l.classList.toggle("is-hi", on);
-        l.classList.toggle("is-dim", !!id && !on);
-      });
-      var note = ROOT.querySelector("#map-note");
-      if (note) {
-        var has = !id || DATA.relationships.some(function (r) {
-          return (r.a === id || r.b === id);
-        });
-        note.textContent = (id && !has) ? "لا توجد علاقات موثّقة في النص لهذه الشخصية." : (DATA.relationships.some(function (r) { return pos[r.a] && pos[r.b]; }) ? "" : "لا توجد علاقات موثّقة في النص لهذه الرواية.");
-      }
-    }
-    function isNeighbour(a, b) {
-      return DATA.relationships.some(function (r) {
-        return (r.a === a && r.b === b) || (r.b === a && r.a === b);
-      });
-    }
-    svg.addEventListener("click", function (e) {
-      var node = e.target.closest(".map-node");
-      if (node) {
-        var id = node.getAttribute("data-id");
-        if (selected === id) { location.hash = "#/c/" + id; return; }
-        highlight(id);
+    var modeBtn = ROOT.querySelector("[data-map-mode]");
+    modeBtn.addEventListener("click", function () {
+      mode = mode === "focus" ? "overview" : "focus";
+      var over = mode === "overview";
+      modeBtn.setAttribute("aria-pressed", String(over));
+      modeBtn.textContent = over ? "عرض متمركز" : "الشبكة الكاملة";
+      ROOT.querySelector(".arch-map").setAttribute("data-mode", mode);
+      ROOT.querySelector("#map-mode-name").textContent = over ? "الشبكة الكاملة" : "عرض متمركز";
+      view = { x: 0, y: 0, k: 1 };
+      selected = null;
+      draw();
+      panel.hidden = true; panel.innerHTML = "";
+    });
+
+    panel.addEventListener("click", function (e) {
+      var rev = e.target.closest("[data-map-reveal]");
+      if (rev) {
+        revealed[rev.getAttribute("data-map-reveal")] = 1;
+        panelFor(selected);
         return;
       }
-      highlight(null);
+      var f = e.target.closest("[data-focus]");
+      if (f) location.hash = "#/map/" + novel.id + "/" + f.getAttribute("data-focus");
     });
+
+    function onResize() {
+      view = { x: 0, y: 0, k: 1 };
+      draw();
+      if (selected) panelFor(selected);
+    }
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    state.mapTeardown = function () {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+    };
+
+    draw();
     document.title = "خريطة العلاقات — " + novel.title;
     window.scrollTo(0, 0);
   }
@@ -570,7 +803,7 @@
     document.body.classList.remove("arch-roster-on");
     if (parts[0] === "n" && parts[1]) return viewStage(parts[1], parts[2]);
     if (parts[0] === "c" && parts[1]) return viewProfile(parts[1]);
-    if (parts[0] === "map") return viewMap(parts[1] || DATA.novels[0].id);
+    if (parts[0] === "map") return viewMap(parts[1] || DATA.novels[0].id, parts[2]);
     return viewEntrance();
   }
 
