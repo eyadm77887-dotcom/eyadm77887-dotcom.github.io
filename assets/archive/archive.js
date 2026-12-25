@@ -360,11 +360,13 @@
     var list = charsOf(novel.id);
     var narrow = window.innerWidth < 900;
     var W = narrow ? 640 : 1000, H = narrow ? 820 : 700;
-    var cx = W / 2, cy = H / 2, R = Math.min(W, H) * (narrow ? 0.35 : 0.30);
+    var cx = W / 2, cy = H / 2;
+    /* دائرة على الموبايل، وشكل بيضاوي على الديسكتوب عشان الرسم يملا الشاشة */
+    var RX = narrow ? 270 : 380, RY = narrow ? 270 : 230;
     var pos = {};
     list.forEach(function (c, i) {
       var a = (i / list.length) * Math.PI * 2 - Math.PI / 2;
-      pos[c.id] = { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R };
+      pos[c.id] = { x: cx + Math.cos(a) * RX, y: cy + Math.sin(a) * RY };
     });
     var links = DATA.relationships.filter(function (r) { return pos[r.a] && pos[r.b]; }).map(function (r) {
       var p1 = pos[r.a], p2 = pos[r.b];
@@ -382,7 +384,7 @@
 
     ROOT.innerHTML =
       '<section class="arch-map">' +
-        '<svg viewBox="-70 -55 ' + (W + 140) + " " + (H + 120) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة علاقات شخصيات ' + esc(novel.title) + '">' +
+        '<svg viewBox="' + (cx - RX - (narrow ? 40 : 80)) + " " + (cy - RY - 130) + " " + (RX * 2 + (narrow ? 80 : 160)) + " " + (RY * 2 + 240) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة علاقات شخصيات ' + esc(novel.title) + '">' +
           '<g id="map-view">' + links + nodes + "</g>" +
         "</svg>" +
         '<div class="arch-map__hint">اضغط على شخصية لإبراز علاقاتها · اسحب للتحريك · اقرص للتكبير</div>' +
