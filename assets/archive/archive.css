@@ -1,0 +1,442 @@
+/* =========================================================
+   CHARACTER ARCHIVE — موسوعة الشخصيات
+   تجربة سينمائية: مدخل ← اختيار الشخصية ← البروفايل ← خريطة العلاقات
+   تصميم موبايل أولًا، بلا صوت، بلا مكتبات.
+   ========================================================= */
+
+.arch { --arch-ease: cubic-bezier(.22,.61,.36,1); }
+
+/* ---------- شريط الأرشيف ---------- */
+.arch-bar {
+  position: sticky; top: var(--nav-h); z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px clamp(14px, 3vw, 28px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid var(--line-soft);
+  backdrop-filter: blur(10px);
+}
+.arch-bar__back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: .84rem; padding: 6px 10px;
+  border: 1px solid var(--line-soft); border-radius: 999px; background: none;
+}
+.arch-bar__back:hover { color: var(--text); border-color: var(--line); }
+.arch-bar__spacer { flex: 1; }
+.arch-bar__btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-body); font-size: .84rem;
+  padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--line-soft); color: var(--muted); background: none;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.arch-bar__btn:hover { color: var(--text); border-color: var(--line); }
+.arch-bar__btn[aria-pressed="true"] {
+  color: #0B0F16; background: var(--gold); border-color: var(--gold); font-weight: 600;
+}
+.arch-bar__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+
+/* ---------- 01 المدخل ---------- */
+.arch-entrance {
+  position: relative; min-height: calc(100svh - var(--nav-h) - 53px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(30px, 6vw, 70px) clamp(16px, 4vw, 48px) clamp(40px, 6vw, 70px);
+  overflow: hidden;
+}
+#arch-particles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+.arch-entrance__halo {
+  position: absolute; inset: -20% -10% auto; height: 120%;
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(124,134,255,.20), transparent 70%),
+    radial-gradient(50% 40% at 15% 20%, rgba(216,154,78,.14), transparent 72%),
+    radial-gradient(50% 40% at 85% 25%, rgba(224,112,90,.14), transparent 72%);
+  filter: blur(6px); pointer-events: none;
+}
+.arch-entrance__head { position: relative; text-align: center; max-width: 760px; margin: 0 auto clamp(26px, 5vw, 54px); }
+.arch-entrance__kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-lat); font-size: .7rem; letter-spacing: .42em;
+  color: var(--gold); text-transform: uppercase;
+}
+.arch-entrance__kicker::before, .arch-entrance__kicker::after {
+  content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));
+}
+.arch-entrance__kicker::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.arch-entrance__title {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(2rem, 6.2vw, 4rem); line-height: 1.15;
+  margin: 14px 0 6px; color: var(--text);
+}
+.arch-entrance__title span { display: block; font-family: var(--font-lat); font-weight: 400;
+  font-size: clamp(.72rem, 2.1vw, 1rem); letter-spacing: .46em; color: var(--gold-soft); margin-top: 12px; }
+.arch-entrance__sub { color: var(--muted); font-family: var(--font-body); font-size: clamp(.95rem, 2.4vw, 1.05rem); margin: 0; }
+.arch-entrance__sub--lat { font-family: var(--font-lat); letter-spacing: .06em; color: var(--gold-soft); margin-top: 8px; font-size: .92em; }
+
+.arch-portals {
+  position: relative; display: grid; gap: clamp(14px, 2vw, 22px);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 1240px; margin: 0 auto; width: 100%;
+}
+.arch-portal {
+  --pc: #7C86FF;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: clamp(320px, 42vw, 460px);
+  padding: 22px; border-radius: 20px; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--pc) 34%, transparent);
+  background:
+    radial-gradient(120% 90% at 70% 0%, color-mix(in srgb, var(--pc) 34%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--pc) 12%, #06080E), #05070C 78%);
+  color: var(--text); text-align: start;
+  transition: transform .5s var(--arch-ease), border-color .5s, box-shadow .5s;
+  isolation: isolate;
+}
+.arch-portal__art {
+  position: absolute; inset: 0; z-index: -2;
+  background-size: cover; background-position: center 22%;
+  opacity: .5; filter: saturate(.85) contrast(1.05);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.25) 55%, transparent 92%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.25) 55%, transparent 92%);
+  transition: opacity .6s var(--arch-ease), transform 1.2s var(--arch-ease);
+}
+.arch-portal:hover .arch-portal__art { opacity: .68; transform: scale(1.04); }
+.arch-portal::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background: radial-gradient(closest-side at 50% 115%, color-mix(in srgb, var(--pc) 45%, transparent), transparent 70%);
+}
+.arch-portal::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
+                    radial-gradient(circle at 70% 60%, rgba(255,255,255,.55) 0 1px, transparent 1.5px),
+                    radial-gradient(circle at 45% 80%, rgba(255,255,255,.5) 0 1px, transparent 1.5px);
+  background-size: 90px 90px, 130px 130px, 70px 70px;
+  animation: archDrift 34s linear infinite;
+}
+@keyframes archDrift { to { background-position: 90px -90px, -130px 130px, 70px -70px; } }
+.arch-portal:hover, .arch-portal:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--pc) 62%, transparent);
+  box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--pc) 70%, #000);
+  outline: none;
+}
+.arch-portal__glyph {
+  position: absolute; inset-inline-end: 18px; top: 16px;
+  font-family: var(--font-lat); font-size: 2.6rem; line-height: 1;
+  color: color-mix(in srgb, var(--pc) 70%, #fff); opacity: .5;
+  transition: transform .6s var(--arch-ease), opacity .4s;
+}
+.arch-portal:hover .arch-portal__glyph { transform: rotate(-8deg) scale(1.08); opacity: .85; }
+.arch-portal__num {
+  position: absolute; inset-inline-start: 20px; top: 20px;
+  font-family: var(--font-lat); font-size: .68rem; letter-spacing: .3em;
+  color: color-mix(in srgb, var(--pc) 75%, #fff); opacity: .8;
+}
+.arch-portal__title { font-family: var(--font-body); font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 0 0 4px; }
+.arch-portal__title--lat { font-family: var(--font-lat); direction: ltr; text-align: start; }
+.arch-portal__tag { color: color-mix(in srgb, var(--pc) 55%, #cfd3dc); font-size: .86rem; margin: 0 0 14px; }
+.arch-portal__meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; margin-bottom: 14px; }
+.arch-portal__count {
+  font-family: var(--font-lat); color: color-mix(in srgb, var(--pc) 80%, #fff);
+  border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
+  border-radius: 999px; padding: 2px 10px; font-size: .74rem;
+}
+.arch-portal__go {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  align-self: flex-start; padding: 10px 18px; border-radius: 999px;
+  background: color-mix(in srgb, var(--pc) 82%, #fff 0%); color: #080B12;
+  font-family: var(--font-body); font-size: .9rem; font-weight: 600;
+  transition: gap .3s var(--arch-ease), background .3s;
+}
+.arch-portal:hover .arch-portal__go { gap: 14px; background: color-mix(in srgb, var(--pc) 92%, #fff); }
+
+/* ---------- 02 المختار ---------- */
+.arch-stage { position: relative; min-height: calc(100svh - var(--nav-h) - 53px); overflow: hidden; }
+.arch-stage__glow {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(70% 60% at 50% 10%, var(--cc, #334), transparent 72%),
+    linear-gradient(180deg, #05070C, #070A11 60%, #05070C);
+  transition: background 1.1s var(--arch-ease);
+}
+.arch-stage__glow::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,.5) 0 1px, transparent 1.4px),
+                    radial-gradient(circle at 75% 65%, rgba(255,255,255,.35) 0 1px, transparent 1.4px);
+  background-size: 140px 140px, 200px 200px; opacity: .35;
+  animation: archDrift 48s linear infinite;
+}
+.arch-stage__inner {
+  position: relative; z-index: 1; display: grid; gap: 0;
+  min-height: calc(100svh - var(--nav-h) - 53px);
+  grid-template-columns: 1fr;
+}
+.arch-stage__art {
+  position: relative; min-height: 56svh; display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+.arch-stage__art img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 18%;
+  opacity: 0; transform: scale(1.04); transition: opacity .7s var(--arch-ease), transform 1.6s var(--arch-ease);
+}
+.arch-stage__art img.is-on { opacity: 1; transform: scale(1); }
+.arch-stage__art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,7,12,.55), rgba(5,7,12,0) 30%, rgba(5,7,12,.35) 72%, #05070C 100%);
+}
+.arch-stage__emblem {
+  position: relative; z-index: 3; margin-bottom: -14px;
+  width: 74px; height: 74px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid color-mix(in srgb, var(--cc, #888) 70%, #fff);
+  background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--cc, #888) 55%, transparent), #05070C 72%);
+  font-family: var(--font-body); font-size: 1.7rem; color: #fff;
+  box-shadow: 0 0 40px -6px color-mix(in srgb, var(--cc, #888) 65%, transparent);
+  transition: transform .8s var(--arch-ease);
+}
+.arch-stage__emblem.is-pop { animation: archPop .9s var(--arch-ease); }
+@keyframes archPop { 0% { transform: scale(.6) rotate(-14deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+
+.arch-stage__info {
+  position: relative; z-index: 2; padding: 34px clamp(18px, 5vw, 46px) 190px;
+  background: linear-gradient(180deg, #05070C, #070A11);
+  border-top: 1px solid color-mix(in srgb, var(--cc, #888) 30%, transparent);
+}
+.arch-stage__name {
+  font-family: var(--font-body); font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1.15;
+  margin: 0 0 6px; color: var(--text);
+  animation: archRise .6s var(--arch-ease) both;
+}
+.arch-stage__role { color: color-mix(in srgb, var(--cc, #888) 60%, #E8E4DC); font-size: .95rem; margin: 0 0 14px; }
+.arch-stage__quote {
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.9; color: var(--text);
+  border-inline-start: 2px solid color-mix(in srgb, var(--cc, #888) 65%, transparent);
+  padding-inline-start: 14px; margin: 0 0 18px; opacity: .92;
+}
+.arch-stage__quote small { display: block; color: var(--muted); font-size: .78rem; margin-top: 6px; }
+.arch-stage__desc { color: var(--muted); font-size: .95rem; line-height: 1.95; margin: 0 0 20px; }
+.arch-stage__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.arch-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 999px; font-family: var(--font-body); font-size: .92rem;
+  border: 1px solid color-mix(in srgb, var(--cc, #888) 55%, transparent);
+  color: var(--text); background: none; transition: background .3s, color .3s, border-color .3s;
+}
+.arch-btn:hover { background: color-mix(in srgb, var(--cc, #888) 18%, transparent); }
+.arch-btn--solid {
+  background: color-mix(in srgb, var(--cc, #888) 88%, #fff); color: #070A11; font-weight: 600; border-color: transparent;
+}
+.arch-btn--solid:hover { background: color-mix(in srgb, var(--cc, #888) 100%, #fff); }
+
+/* الرول */
+.arch-roster {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 45;
+  border-top: 1px solid var(--line-soft);
+  backdrop-filter: blur(10px);
+  padding: 14px clamp(12px, 3vw, 26px) 16px;
+  background: linear-gradient(180deg, rgba(5,7,12,0), rgba(5,7,12,.92) 40%);
+}
+.arch-roster__label {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: .74rem; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px;
+}
+.arch-roster__strip {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none;
+}
+.arch-roster__strip::-webkit-scrollbar { display: none; }
+.arch-chip {
+  flex: none; scroll-snap-align: center; width: 78px; text-align: center;
+  background: none; border: 0; padding: 0; color: var(--muted);
+}
+.arch-chip__ph {
+  display: block; width: 78px; height: 78px; border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--line-soft); background: #0B1018;
+  transition: border-color .3s, transform .3s var(--arch-ease), box-shadow .3s;
+}
+.arch-chip__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch-chip__n { display: block; font-size: .7rem; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arch-chip[aria-current="true"] .arch-chip__ph {
+  border-color: color-mix(in srgb, var(--cc, #888) 85%, #fff); transform: translateY(-3px);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cc, #888) 35%, transparent);
+}
+.arch-chip[aria-current="true"] .arch-chip__n { color: var(--text); }
+
+/* ---------- 03 البروفايل ---------- */
+.arch-profile { position: relative; background: #05070C; }
+.arch-hero {
+  position: relative; min-height: 72svh; display: flex; align-items: flex-end;
+  overflow: hidden; border-bottom: 1px solid color-mix(in srgb, var(--cc, #888) 28%, transparent);
+}
+.arch-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.arch-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,7,12,.72) 0%, rgba(5,7,12,.15) 32%, rgba(5,7,12,.86) 82%, #05070C 100%);
+}
+.arch-hero__body {
+  position: relative; z-index: 1; width: 100%;
+  padding: clamp(26px, 5vw, 56px) clamp(18px, 5vw, 56px) clamp(26px, 4vw, 40px);
+}
+.arch-hero__novel {
+  display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; letter-spacing: .06em;
+  color: color-mix(in srgb, var(--cc, #888) 62%, #E8E4DC); margin-bottom: 10px;
+}
+.arch-hero__novel::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .7; }
+.arch-hero__name {
+  font-family: var(--font-body); font-size: clamp(2.2rem, 8vw, 4.4rem); line-height: 1.05;
+  margin: 0 0 8px; color: #fff; text-shadow: 0 18px 50px rgba(0,0,0,.7);
+}
+.arch-hero__title { font-size: clamp(.95rem, 2.6vw, 1.15rem); color: color-mix(in srgb, var(--cc, #888) 55%, #fff); margin: 0; }
+
+.arch-sec { padding: clamp(30px, 5vw, 58px) clamp(18px, 5vw, 56px); border-bottom: 1px solid var(--line-soft); }
+.arch-sec__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.arch-sec__n { font-family: var(--font-lat); font-size: .72rem; letter-spacing: .28em; color: color-mix(in srgb, var(--cc, #888) 70%, #fff); }
+.arch-sec__h { font-family: var(--font-body); font-size: clamp(1.15rem, 3.4vw, 1.5rem); margin: 0; color: var(--text); }
+.arch-sec p { color: var(--muted); line-height: 2; margin: 0 0 12px; }
+.arch-sec p:last-child { margin-bottom: 0; }
+
+.arch-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.arch-fact { border: 1px solid var(--line-soft); border-radius: 14px; padding: 13px 15px; background: rgba(255,255,255,.02); }
+.arch-fact dt { font-size: .7rem; letter-spacing: .1em; color: color-mix(in srgb, var(--cc, #888) 65%, #fff); margin-bottom: 4px; }
+.arch-fact dd { margin: 0; font-family: var(--font-body); font-size: .95rem; color: var(--text); }
+.arch-fact dd.is-empty { color: var(--muted); font-size: .85rem; font-style: normal; }
+
+.arch-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.arch-tag {
+  font-size: .8rem; color: var(--text); border: 1px solid var(--line-soft);
+  border-radius: 999px; padding: 5px 12px; background: rgba(255,255,255,.02);
+}
+.arch-rel { display: flex; flex-wrap: wrap; gap: 10px; }
+.arch-rel__item {
+  display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 7px;
+  border-radius: 999px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.02);
+  color: var(--text); font-size: .86rem;
+}
+.arch-rel__item img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.arch-rel__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.arch-rel__note { color: var(--muted); font-size: .76rem; }
+
+.arch-quote {
+  border-inline-start: 2px solid color-mix(in srgb, var(--cc, #888) 60%, transparent);
+  padding: 4px 0 4px 14px; margin: 0 0 16px;
+  font-family: var(--font-body); font-size: 1.02rem; line-height: 2; color: var(--text);
+}
+.arch-quote small { display: block; color: var(--muted); font-size: .76rem; margin-top: 6px; }
+
+.arch-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.arch-tl li { position: relative; padding: 0 22px 16px 0; border-inline-start: 1px solid var(--line-soft); margin-inline-start: 6px; }
+.arch-tl li::before {
+  content: ""; position: absolute; inset-inline-start: -5px; top: 6px; width: 9px; height: 9px;
+  border-radius: 50%; background: color-mix(in srgb, var(--cc, #888) 80%, #fff);
+}
+.arch-tl b { display: block; font-family: var(--font-body); font-weight: 400; font-size: .95rem; color: var(--text); }
+.arch-tl span { color: var(--muted); font-size: .8rem; }
+
+.arch-chapter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(255,255,255,.02);
+}
+.arch-chapter label { font-size: .82rem; color: var(--muted); }
+.arch-chapter select {
+  font-family: var(--font-body); font-size: .88rem; color: var(--text);
+  background: #0B1018; border: 1px solid var(--line-soft); border-radius: 10px; padding: 7px 10px;
+}
+
+/* حماية من الحرق */
+.spoiler { position: relative; }
+.spoiler__body { transition: filter .5s var(--arch-ease), opacity .5s; }
+.spoiler[data-hidden="true"] .spoiler__body { filter: blur(7px) saturate(.6); opacity: .45; user-select: none; pointer-events: none; }
+.spoiler__cover {
+  position: absolute; inset: 0; display: none; place-items: center; text-align: center; gap: 10px; padding: 10px;
+}
+.spoiler[data-hidden="true"] .spoiler__cover { display: grid; }
+.spoiler__cover button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cc, #888) 60%, transparent);
+  background: rgba(5,7,12,.86); color: var(--text); font-family: var(--font-body); font-size: .84rem;
+}
+.spoiler__cover span { display: block; font-size: .74rem; color: var(--muted); }
+
+/* ---------- 04 خريطة العلاقات ---------- */
+.arch-map { position: relative; height: calc(100svh - var(--nav-h) - 53px); background: radial-gradient(80% 70% at 50% 20%, #0B1020, #05070C 75%); overflow: hidden; }
+.arch-map svg { width: 100%; height: 100%; touch-action: none; display: block; }
+.arch-map__hint { max-width: calc(100% - 28px); }
+.arch-map__legend {
+  position: absolute; inset-inline-start: 14px; bottom: 14px; max-width: calc(100% - 130px); display: flex; flex-wrap: wrap; gap: 12px;
+  padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line-soft);
+  background: rgba(5,7,12,.8); font-size: .76rem; color: var(--muted);
+}
+.arch-map__legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-inline-end: 5px; }
+.arch-map__hint {
+  position: absolute; inset-inline-end: 14px; top: 14px; font-size: .74rem; color: var(--muted);
+  background: rgba(5,7,12,.7); border: 1px solid var(--line-soft); border-radius: 999px; padding: 6px 12px;
+}
+.arch-map__tools { position: absolute; inset-inline-end: 14px; bottom: 14px; display: flex; gap: 8px; }
+.arch-map__tools button {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-soft);
+  background: rgba(5,7,12,.8); color: var(--text); font-size: 1rem; display: grid; place-items: center;
+}
+.map-node { cursor: pointer; }
+.map-node circle.ring { fill: none; stroke-width: 1.5; }
+.map-node text { font-family: var(--font-body); fill: #E8E4DC; font-size: 11px; text-anchor: middle; pointer-events: none; }
+.map-node.is-dim { opacity: .22; }
+.map-link { stroke-width: 1.2; opacity: .5; transition: opacity .3s, stroke-width .3s; }
+.map-link.is-dim { opacity: .06; }
+.map-link.is-hi { opacity: .95; stroke-width: 2.2; }
+
+/* ---------- فاصل التمرير والظهور ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--arch-ease), transform .7s var(--arch-ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- شاشة التحميل ---------- */
+.arch-loading { min-height: 60svh; display: grid; place-items: center; color: var(--muted); font-family: var(--font-body); }
+.arch-loading i { display: block; width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%;
+  border: 1px solid var(--line); border-top-color: var(--gold); animation: archSpin 1s linear infinite; }
+@keyframes archSpin { to { transform: rotate(360deg); } }
+
+/* ---------- الديسكتوب ---------- */
+@media (min-width: 900px) {
+  .arch-stage__inner { grid-template-columns: minmax(0, 1fr) minmax(360px, 42%); align-items: stretch; }
+  .arch-stage__art { min-height: calc(100svh - var(--nav-h) - 53px); }
+  .arch-stage__art::after {
+    background: linear-gradient(90deg, #05070C 0%, rgba(5,7,12,.2) 22%, rgba(5,7,12,0) 55%, rgba(5,7,12,.55) 100%),
+                linear-gradient(180deg, rgba(5,7,12,.5), transparent 30%, rgba(5,7,12,.2) 80%);
+  }
+  .arch-stage__emblem { position: absolute; inset-inline-start: 40px; bottom: 118px; margin: 0; }
+  .arch-stage__info {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 46px 150px; border-top: 0;
+    border-inline-start: 1px solid color-mix(in srgb, var(--cc, #888) 26%, transparent);
+    background: linear-gradient(180deg, rgba(7,10,17,.92), #05070C);
+  }
+  .arch-roster {
+    position: absolute; inset-inline: 0; width: auto;
+    border-top: 0; backdrop-filter: none;
+  }
+  .arch-roster__strip { justify-content: center; }
+  .arch-stage__info { padding-bottom: 190px; }
+  .arch-hero { min-height: 78svh; }
+  .arch-hero__body { max-width: 1200px; margin: 0 auto; }
+  .arch-sec { max-width: 1200px; margin: 0 auto; }
+  .arch-portals { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1200px) {
+  .arch-sec--split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
+}
+
+/* ---------- تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .arch-portal::after, .arch-stage__glow::after { animation: none; }
+  .arch-portal, .arch-portal__glyph, .arch-stage__art img, .arch-stage__emblem, .reveal { transition: none; }
+  .arch-stage__name { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- الموبايل: شريط سفلي مدمج ---------- */
+@media (max-width: 899px) {
+  .arch-roster { padding: 10px 12px 12px; }
+  .arch-roster__label { font-size: .68rem; margin-bottom: 6px; }
+  .arch-chip { width: 62px; }
+  .arch-chip__ph { width: 62px; height: 62px; }
+  .arch-chip__n { font-size: .64rem; }
+  .arch-stage__info { padding-bottom: 140px; }
+  .arch-map__legend { bottom: 60px; font-size: .7rem; gap: 8px; max-width: calc(100% - 28px); }
+  .arch-map__hint { font-size: .68rem; padding: 5px 10px; }
+}
