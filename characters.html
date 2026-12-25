@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موسوعة الشخصيات — عالم إياد الأدبي</title>
-<meta name="description" content="اثنتان وثلاثون شخصية من عوالم إياد الثلاثة: كل شخصية بصورتها، اسمها الكامل، روايتها، دورها، ونبذة من نص الرواية.">
+<meta name="description" content="اثنتان وثلاثون شخصية من العوالم الثلاثة، والأسماء كما وردت في الكتب. اختر اسمًا من القائمة لتقرأ نبذته ووصفه البصري.">
 <meta name="theme-color" content="#080B12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="موسوعة الشخصيات — عالم إياد الأدبي">
-<meta property="og:description" content="اثنتان وثلاثون شخصية من العوالم الثلاثة، كل واحدة بصورتها ونبذتها.">
+<meta property="og:description" content="اثنتان وثلاثون شخصية من العوالم الثلاثة، والأسماء كما وردت في الكتب.">
 <meta property="og:image" content="assets/img/hero-bg.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080B12'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23C9A66B' text-anchor='middle' letter-spacing='2'%3EEM%3C/text%3E%3C/svg%3E">
@@ -16,10 +16,9 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/characters.css">
 </head>
-<body>
+<body class="page-enc">
 <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 <div class="grain" aria-hidden="true"></div>
-<canvas id="particles" aria-hidden="true"></canvas>
 
 <header class="nav">
   <div class="nav__inner">
@@ -66,378 +65,33 @@
 </div>
 
 <main id="main">
-  <section class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">موسوعة الشخصيات</span>
-      <h1>الشخصيات</h1>
-      <p>اثنتان وثلاثون شخصية من العوالم الثلاثة، والأسماء كما وردت في الكتب. لكل شخصية صورتها، وروايتها، ودورها، ونبذة قصيرة من نص الرواية.</p>
-      <div class="page-head__meta">
-        <span>٣٢ شخصية</span><span class="dot"></span>
-        <span>ثلاث روايات</span><span class="dot"></span>
-        <span>بورتريه لكل شخصية</span>
+  <div class="enc" id="enc">
+    <aside class="enc__list" id="enc-list" aria-label="قائمة الشخصيات">
+      <div class="enc__bar">
+        <h1 class="enc__title">الشخصيات <span class="enc__count" id="enc-count">32</span></h1>
+        <div class="enc__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="enc-q" placeholder="ابحث بالاسم…" aria-label="ابحث باسم الشخصية" autocomplete="off">
+          <button class="icon-btn enc__close" type="button" data-list-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="enc__body">
+        <div class="enc__names" id="enc-names"></div>
+        <div class="enc__letters" id="enc-letters" role="group" aria-label="فهرس الحروف"></div>
+      </div>
+    </aside>
 
-    <section class="ch-book" id="matha">
-      <div class="wrap">
-        <div class="ch-book__head">
-          <div>
-            <h2 class="ch-book__title">ماذا تنتظر؟</h2>
-            <p class="ch-book__blurb">حكاية إنسانية في أوساكا وطوكيو.</p>
-          </div>
-          <span class="ch-book__count">٩ شخصيات</span>
-        </div>
-        <div class="ch-grid">
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/haruto.jpg" alt="بورتريه هاروتو" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">هاروتو</h3>
-              <p class="ch-card__tag">بطل</p>
-              <p class="ch-card__bio">فتى في السادسة عشرة، هادئ وكتوم، يفكر كثيرًا قبل أن يتكلم، انتقل مع أسرته من أوساكا إلى طوكيو.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/aiko.jpg" alt="بورتريه آيكو" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">آيكو</h3>
-              <p class="ch-card__tag">زميلة</p>
-              <p class="ch-card__bio">زميلة له في الصف، يلاحظها أكثر مما ينبغي، وضحكتها تصل قبله.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/misaki.jpg" alt="بورتريه ميساكي" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">ميساكي</h3>
-              <p class="ch-card__tag">زميلة</p>
-              <p class="ch-card__bio">طالبة منتقلة إلى طوكيو، خجولة وكتومة مثل هاروتو، تحمل حقيبتها بكلتا يديها كأنها تحاول أن تصغّر وجودها.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/kaito.jpg" alt="بورتريه كايتو" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">كايتو</h3>
-              <p class="ch-card__tag">صديق</p>
-              <p class="ch-card__bio">أول صديق حقيقي لهاروتو، ثرثار وودود، عكس هاروتو تمامًا.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/sayori.jpg" alt="بورتريه سايوري" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">سايوري</h3>
-              <p class="ch-card__tag">معلّمة</p>
-              <p class="ch-card__bio">معلّمة في مدرسته، في منتصف العشرينات، نظرتها بلا فضول ولا شفقة ولا حكم مسبق.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/hina.jpg" alt="بورتريه هينا" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">هينا</h3>
-              <p class="ch-card__tag">ابنة الخالة</p>
-              <p class="ch-card__bio">ابنة خالته، تعيش معهم في البيت، تقول ما تفكر فيه مباشرة وتفهم صمته الذي لا يستطيع شرحه.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/rin.jpg" alt="بورتريه رين" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">رين</h3>
-              <p class="ch-card__tag">صديقة</p>
-              <p class="ch-card__bio">صديقة هينا، هادئة وصريحة، تستمع حتى النهاية ثم تقول ما تراه بلا مجاملة.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/nanami.jpg" alt="بورتريه نانامي" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">نانامي</h3>
-              <p class="ch-card__tag">أم</p>
-              <p class="ch-card__bio">أمه، دافئة وتعرف هدوءه جيدًا، تعرف أن صمته لا يعني أنه لا يشعر.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/takiro.jpg" alt="بورتريه تاكيرو" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">تاكيرو</h3>
-              <p class="ch-card__tag">أب</p>
-              <p class="ch-card__bio">أبوه، رجل هادئ قليل الكلام، يقرأ أوراقه قبل العمل، وعمله هو ما نقل الأسرة إلى طوكيو.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="ch-book" id="lost">
-      <div class="wrap">
-        <div class="ch-book__head">
-          <div>
-            <h2 class="ch-book__title ch-book__title--lat">Lost Horizon</h2>
-            <p class="ch-book__blurb">مغامرة بين توأمين وحجر لا يُترك.</p>
-          </div>
-          <span class="ch-book__count">٨ شخصيات</span>
-        </div>
-        <div class="ch-grid">
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/adam.jpg" alt="بورتريه آدم" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">آدم</h3>
-              <p class="ch-card__tag">بطل / أخ</p>
-              <p class="ch-card__bio">أحد التوأمين، العقل المفكر: هادئ، يحلل ويتروى ويحسب خطواته قبل أن يخطوها.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/omar.jpg" alt="بورتريه عمر" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">عمر</h3>
-              <p class="ch-card__tag">بطل / أخ</p>
-              <p class="ch-card__bio">التوأم الآخر: شعلة حماس واندفاع، يبتسم في وجه الخطر ويسير خلف فضوله بلا تردد.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/ankh.jpg" alt="بورتريه عنخ" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">عنخ</h3>
-              <p class="ch-card__tag">حارس / مرشد</p>
-              <p class="ch-card__bio">آخر حراس الكتاب المقدس وكاتب أسراره، رجل من زمن آخر يتحدث لغتهما.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/sakar.jpg" alt="بورتريه سكار" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">سكار</h3>
-              <p class="ch-card__tag">خصم</p>
-              <p class="ch-card__bio">ظلام متنقل عبر العصور يسعى خلف الكتاب، قلب قسا حتى صار كالحجر.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/tara.jpg" alt="بورتريه تارا" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">تارا</h3>
-              <p class="ch-card__tag">حفيدة</p>
-              <p class="ch-card__bio">حفيدة الشيخ صاحب الكتاب، فتاة في مقتبل العمر، عيناها تلمعان بذكاء حاد وفضول لا ينتهي.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/nadeem.jpg" alt="بورتريه نديم" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">نديم</h3>
-              <p class="ch-card__tag">أخ</p>
-              <p class="ch-card__bio">أخوها الأكبر، صامت على بعد خطوات، عينه لا تفارقها.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/ahmed.jpg" alt="بورتريه أحمد" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">أحمد</h3>
-              <p class="ch-card__tag">صديق / عقل الفريق</p>
-              <p class="ch-card__bio">أحد الأخوين اللذين يحلان الألغاز ويترجمان الرموز، عقل الفريق وبوصلته من بعيد.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/sara.jpg" alt="بورتريه سارة" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">سارة</h3>
-              <p class="ch-card__tag">صديقة / عقل الفريق</p>
-              <p class="ch-card__bio">أخته ورفيقته في حل المعميات والرموز، لا يُشق لهما غبار.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="ch-book" id="hayth">
-      <div class="wrap">
-        <div class="ch-book__head">
-          <div>
-            <h2 class="ch-book__title">حيث لا نصل</h2>
-            <p class="ch-book__blurb">خيال علمي: رحلة إلى ما لا يُدرك.</p>
-          </div>
-          <span class="ch-book__count">١٥ شخصيات</span>
-        </div>
-        <div class="ch-grid">
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/irem.jpg" alt="بورتريه إيريم" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">إيريم</h3>
-              <p class="ch-card__tag">بطلة</p>
-              <p class="ch-card__bio">فتاة مغربية هادئة من الدار البيضاء، تحب أن تفهم قبل أن تتكلم، وحلمها أن تصل إلى برج نوفاريس.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/even.jpg" alt="بورتريه إيفن" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">إيفن</h3>
-              <p class="ch-card__tag">روبوت</p>
-              <p class="ch-card__bio">رفيقها الآلي منذ طفولتها، صوته ثابت وعيناه الزرقاوان هما وجهه كله.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/sareen.jpg" alt="بورتريه سارين" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">سارين</h3>
-              <p class="ch-card__tag">صديقة</p>
-              <p class="ch-card__bio">زميلتها في قسم الملاحة، سريعة الكلام والضحك، وتعرف كيف تنتظر صمتها دون أن تملأه.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/mohamed.jpg" alt="بورتريه محمد" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">محمد</h3>
-              <p class="ch-card__tag">مشغّل المركبة</p>
-              <p class="ch-card__bio">شاب مرح من طاقم الرحلة، يعتذر عن تأخره وهو يضحك.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/rana.jpg" alt="بورتريه رنا" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">رنا</h3>
-              <p class="ch-card__tag">مسؤولة الاتصال والبيانات</p>
-              <p class="ch-card__bio">دقيقة ومنتبهة، لا ترفع عينيها عن شاشتها إلا لضرورة.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/jood.jpg" alt="بورتريه جود" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">جود</h3>
-              <p class="ch-card__tag">عالمة معادن</p>
-              <p class="ch-card__bio">متحمسة للعينات، لا تنام حين تدور فكرة في رأسها.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/shiraz.jpg" alt="بورتريه شيراز" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">شيراز</h3>
-              <p class="ch-card__tag">طبيبة</p>
-              <p class="ch-card__bio">هادئة، ابتسامتها صغيرة، ونظرتها تقرأ حالة من أمامها قبل أن يسلم عليها.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/tia.jpg" alt="بورتريه تيا" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">تيا</h3>
-              <p class="ch-card__tag">مهندسة أنظمة ومعدات</p>
-              <p class="ch-card__bio">تحب أن تصلح كل شيء، وتدخل وفي يدها منديل ملطخ بالزيت.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/leen.jpg" alt="بورتريه لين" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">لين</h3>
-              <p class="ch-card__tag">متخصصة البيئة والكواكب</p>
-              <p class="ch-card__bio">أهدأ من جود بكثير، وعيناها تقرآن الغلاف الجوي كما تقرأ صفحة.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/lujain.jpg" alt="بورتريه لجين" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">لجين</h3>
-              <p class="ch-card__tag">مراقبة أرضية</p>
-              <p class="ch-card__bio">صوت دافئ من غرفة التحكم في الدار البيضاء يرافق الرحلة يومًا بيوم.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/salma.jpg" alt="بورتريه سلمى" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">سلمى</h3>
-              <p class="ch-card__tag">زميلة دراسة</p>
-              <p class="ch-card__bio">زميلتها في مقرر الملاحة المدارية، سريعة الكلام والضحك، تجلس بجوارها دون أن تستأذن.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/adam-martin.jpg" alt="بورتريه آدم مارتن" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">آدم مارتن</h3>
-              <p class="ch-card__tag">قائد</p>
-              <p class="ch-card__bio">قائد مهمة في برنامج نوفاريس، نعرفه من ملفاته ورسائله.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/maya-kato.jpg" alt="بورتريه مايا كاتو" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">مايا كاتو</h3>
-              <p class="ch-card__tag">مهندسة أنظمة</p>
-              <p class="ch-card__bio">أصغر أفراد طاقمها، وعيناها في صورتها الرسمية تنظران قليلًا إلى جانب.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/daniel-ruiz.jpg" alt="بورتريه دانيال رويز" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">دانيال رويز</h3>
-              <p class="ch-card__tag">عالم كواكب وجيولوجيا</p>
-              <p class="ch-card__bio">منظم إلى حد الوسواس، يترك في ملفه خطة عمل مرتبة بندًا بندًا.</p>
-            </div>
-          </article>
-          <article class="ch-card">
-            <figure class="ch-card__img">
-              <img src="assets/img/characters/nina-oka.jpg" alt="بورتريه نينا أوكا" width="760" height="1013" loading="lazy" decoding="async">
-            </figure>
-            <div class="ch-card__body">
-              <h3 class="ch-card__name">نينا أوكا</h3>
-              <p class="ch-card__tag">طبيبة</p>
-              <p class="ch-card__bio">ابتسامة كاملة لا تحاول ضبطها، وتحب الطبخ لأهلها قبل كل رحلة.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <button class="enc__picker" type="button" data-list-open aria-label="اختر شخصية">
+      <span class="enc__picker-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+      <span class="enc__picker-n" id="enc-picker-name">إيريم</span>
+      <span class="enc__picker-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+
+    <figure class="enc__portrait" id="enc-portrait"></figure>
+
+    <section class="enc__detail" id="enc-detail"></section>
+  </div>
+  <div class="enc__backdrop" data-list-close hidden></div>
 </main>
 
 <footer class="footer">
@@ -460,6 +114,7 @@
         <h4>الموقع</h4>
         <ul>
           <li><a href="library.html">المكتبة</a></li>
+          <li><a href="characters.html">الشخصيات</a></li>
           <li><a href="about.html">عن المؤلف</a></li>
           <li><a href="reader.html?book=hayth">القارئ</a></li>
         </ul>
@@ -474,5 +129,7 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/characters.js"></script>
+<script src="assets/js/characters-page.js"></script>
 </body>
 </html>
