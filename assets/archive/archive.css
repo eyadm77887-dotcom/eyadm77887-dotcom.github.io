@@ -4,7 +4,11 @@
    تصميم موبايل أولًا، بلا صوت، بلا مكتبات.
    ========================================================= */
 
-.arch { --arch-ease: cubic-bezier(.22,.61,.36,1); }
+.arch { --arch-ease: cubic-bezier(.22,.61,.36,1); font-family: var(--font-body); }
+/* Wingx (the brand face) mirrors several Arabic glyphs; all Arabic in the archive
+   is set in the Naskh stack, and only latin/brand lines opt into --font-ar. */
+#arch, .arch-bar, .arch-bar * { font-family: var(--font-body); }
+.arch-chip__n { font-family: var(--font-body); }
 
 /* ---------- شريط الأرشيف ---------- */
 .arch-bar {
