@@ -21,7 +21,7 @@
   border-bottom: 1px solid var(--line-soft);
   backdrop-filter: blur(10px);
 }
-@media (max-width: 899px) { .arch-bar { backdrop-filter: none; background: color-mix(in srgb, var(--bg) 96%, transparent); } }
+@media (max-width: 1024px) { .arch-bar { backdrop-filter: none; background: #070A11; } }
 .arch-bar__back {
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--muted); font-size: .84rem; padding: 6px 10px;
@@ -243,7 +243,6 @@
 .arch-roster {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 45;
   border-top: 1px solid var(--line-soft);
-  backdrop-filter: blur(10px);
   padding: 14px clamp(12px, 3vw, 26px) 16px;
   background: linear-gradient(180deg, rgba(5,7,12,0), rgba(5,7,12,.92) 40%);
 }
@@ -475,12 +474,20 @@
   .arch-hero__body { padding: 28px 20px 30px; }
   .arch-hero__novel { margin-bottom: 14px; }
   .arch-hero { min-height: 56svh; }
-  .arch-hero__bg { object-position: center 12%; }
+  .arch-hero__bg { object-position: center top; }
   .arch-stage__art { min-height: 48svh; }
   .arch-portals { gap: 18px; }
   .arch-entrance { padding-bottom: 26px; }
   .arch-stage__glow::after { animation: none; opacity: .22; }
+  /* تابلت/موبايل: شيل البلور من هيدر الموقع نفسه جوه صفحة الأرشيف بس */
+  body.arch-page header, body.arch-page header * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.arch-page header { background: #070A11 !important; }
   /* شريط الشخصيات ثابت تحت: نسيب مساحة في آخر الصفحة عشان الفوتر مايتغطاش */
   body.arch-roster-on { padding-bottom: 122px; }
   .arch-portal::after { opacity: .22; }
 }
+
+/* ملاحظة الخريطة: تظهر لما مفيش علاقات موثّقة */
+.arch-map__note { position: relative; z-index: 3; margin: 0 auto 6px; max-width: min(92%, 560px);
+  text-align: center; font-size: .82rem; color: var(--muted); min-height: 0; }
+.arch-map__note:empty { display: none; }

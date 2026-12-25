@@ -48,7 +48,7 @@
     particles.ctx = cv.getContext("2d");
     resizeParticles();
     particles.pts = [];
-    var COUNT = window.innerWidth < 900 ? 16 : 28;
+    var COUNT = window.innerWidth < 1200 ? 7 : 14;
     for (var i = 0; i < COUNT; i++) {
       particles.pts.push({
         x: Math.random(), y: Math.random(),
@@ -432,6 +432,7 @@
         '<svg viewBox="' + (cx - RX - (narrow ? 40 : 80)) + " " + (cy - RY - 130) + " " + (RX * 2 + (narrow ? 80 : 160)) + " " + (RY * 2 + 240) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة علاقات شخصيات ' + esc(novel.title) + '">' +
           '<g id="map-view">' + links + nodes + "</g>" +
         "</svg>" +
+        '<div class="arch-map__note" id="map-note">' + (links ? "" : "لا توجد علاقات موثّقة في النص لهذه الرواية.") + "</div>" +
         '<div class="arch-map__hint">اضغط على شخصية لإبراز علاقاتها · اسحب للتحريك · اقرص للتكبير</div>' +
         '<div class="arch-map__legend">' +
           Object.keys(TYPE_LABEL).map(function (k) {
@@ -494,6 +495,13 @@
         l.classList.toggle("is-hi", on);
         l.classList.toggle("is-dim", !!id && !on);
       });
+      var note = ROOT.querySelector("#map-note");
+      if (note) {
+        var has = !id || DATA.relationships.some(function (r) {
+          return (r.a === id || r.b === id);
+        });
+        note.textContent = (id && !has) ? "لا توجد علاقات موثّقة في النص لهذه الشخصية." : (DATA.relationships.some(function (r) { return pos[r.a] && pos[r.b]; }) ? "" : "لا توجد علاقات موثّقة في النص لهذه الرواية.");
+      }
     }
     function isNeighbour(a, b) {
       return DATA.relationships.some(function (r) {
@@ -515,6 +523,8 @@
   }
 
   /* ---------------- الراوتر ---------------- */
+  function markPage() { if (document.body) document.body.classList.add("arch-page"); }
+
   function route() {
     var h = (location.hash || "#/").replace(/^#/, "");
     var parts = h.split("/").filter(Boolean); // ["", "n", "hayth", "irem"]
@@ -592,6 +602,7 @@
   window.addEventListener("scroll", function () { if (window.__archScrollTrack) window.__archScrollTrack(); }, { passive: true });
 
   /* ---------------- الإقلاع ---------------- */
+  markPage();
   ROOT.innerHTML = '<div class="arch-loading"><div><i></i>جارٍ فتح الأرشيف…</div></div>';
   fetch("assets/archive/archive.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("json " + r.status); return r.json(); })

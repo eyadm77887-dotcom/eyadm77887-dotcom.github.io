@@ -291,57 +291,17 @@
     {
      "with": "even",
      "type": "friend",
-     "note": "رفيقها الآلي منذ طفولتها"
+     "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
     },
     {
      "with": "sareen",
      "type": "friend",
-     "note": "زميلتها في قسم الملاحة"
+     "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
     },
     {
      "with": "salma",
-     "type": "friend",
-     "note": "زميلة دراسة في الملاحة المدارية"
-    },
-    {
-     "with": "lujain",
-     "type": "friend",
-     "note": "مراقبة أرضية، صوت الدار البيضاء"
-    },
-    {
-     "with": "adam-martin",
-     "type": "friend",
-     "note": "قائد مهمة برنامج نوفاريس"
-    },
-    {
-     "with": "mohamed",
-     "type": "friend",
-     "note": "من طاقم الرحلة"
-    },
-    {
-     "with": "rana",
-     "type": "friend",
-     "note": "مسؤولة الاتصال والبيانات"
-    },
-    {
-     "with": "jood",
-     "type": "friend",
-     "note": "عالمة معادن في البعثة"
-    },
-    {
-     "with": "shiraz",
-     "type": "friend",
-     "note": "طبيبة البعثة"
-    },
-    {
-     "with": "tia",
-     "type": "friend",
-     "note": "مهندسة أنظمة ومعدات"
-    },
-    {
-     "with": "leen",
-     "type": "friend",
-     "note": "متخصصة البيئة والكواكب"
+     "type": "rival",
+     "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
     }
    ],
    "quotes": [],
@@ -369,7 +329,7 @@
     {
      "with": "irem",
      "type": "friend",
-     "note": "رفيقها الآلي منذ طفولتها"
+     "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
     }
    ],
    "quotes": [],
@@ -397,12 +357,7 @@
     {
      "with": "irem",
      "type": "friend",
-     "note": "زميلتها في قسم الملاحة"
-    },
-    {
-     "with": "tia",
-     "type": "friend",
-     "note": "من فريق البرج"
+     "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
     }
    ],
    "quotes": [],
@@ -426,13 +381,7 @@
    "description": "شاب مرح من طاقم الرحلة، يعتذر عن تأخره وهو يضحك.",
    "appearance": "شاب في أواخر العشرينات، بدلة رحلة نصف مغلقة، حقيبة مائلة على كتفه، شعر قصير مهمل، ابتسامة سريعة.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "من طاقم الرحلة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -454,13 +403,7 @@
    "description": "دقيقة ومنتبهة، لا ترفع عينيها عن شاشتها إلا لضرورة.",
    "appearance": "شابة نحيلة، شعر مربوط بعناية، عينان تتحركان بسرعة هادئة على الشاشة، جهاز لوحي في يدها.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "مسؤولة الاتصال والبيانات"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -482,13 +425,7 @@
    "description": "متحمسة للعينات، لا تنام حين تدور فكرة في رأسها.",
    "appearance": "شابة في الثلاثينيات، معطف مختبر، شعر قصير، نظرة مشتعلة عند الحديث عن المعدن الذي تعمل عليه.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "عالمة معادن في البعثة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -510,13 +447,7 @@
    "description": "هادئة، ابتسامتها صغيرة، ونظرتها تقرأ حالة من أمامها قبل أن يسلم عليها.",
    "appearance": "امرأة في الأربعينيات، رداء طبي أبيض، شعر مربوط بإحكام، ملامح هادئة، ابتسامة خفيفة لا تفارقها.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "طبيبة البعثة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -538,18 +469,7 @@
    "description": "تحب أن تصلح كل شيء، وتدخل وفي يدها منديل ملطخ بالزيت.",
    "appearance": "شابة في الثلاثينيات، أفرول عمل رمادي، حزام أدوات، أكمام مرفوعة، يدها أبدًا ليست نظيفة تمامًا.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "مهندسة أنظمة ومعدات"
-    },
-    {
-     "with": "sareen",
-     "type": "friend",
-     "note": "من فريق البرج"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -571,13 +491,7 @@
    "description": "أهدأ من جود بكثير، وعيناها تقرآن الغلاف الجوي كما تقرأ صفحة.",
    "appearance": "امرأة في الثلاثينيات، ملامح رقيقة، شعر طويل مرفوع، نظرة تتحرك في كل اتجاه، ملابس بسيطة بلون بارد.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "متخصصة البيئة والكواكب"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -599,13 +513,7 @@
    "description": "صوت دافئ من غرفة التحكم في الدار البيضاء يرافق الرحلة يومًا بيوم.",
    "appearance": "امرأة في الثلاثينيات، سماعة رأس، خلفها شاشات المركز، شعر مرتب، تعبير مطمئن.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "مراقبة أرضية، صوت الدار البيضاء"
-    }
-   ],
+   "relationships": [],
    "quotes": [
     {
      "text": "نحن هنا، ولن نذهب إلى أي مكان.",
@@ -635,8 +543,8 @@
    "relationships": [
     {
      "with": "irem",
-     "type": "friend",
-     "note": "زميلة دراسة في الملاحة المدارية"
+     "type": "rival",
+     "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
     }
    ],
    "quotes": [],
@@ -660,28 +568,7 @@
    "description": "قائد مهمة في برنامج نوفاريس، نعرفه من ملفاته ورسائله.",
    "appearance": "رجل في منتصف الأربعينيات، كتفان مستقيمان، شعر قصير مشطوب بالشيب، ابتسامة صغيرة مضبوطة، زي قائد رسمي.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "irem",
-     "type": "friend",
-     "note": "قائد مهمة برنامج نوفاريس"
-    },
-    {
-     "with": "maya-kato",
-     "type": "friend",
-     "note": "مهندسة أنظمة في طاقمه"
-    },
-    {
-     "with": "daniel-ruiz",
-     "type": "friend",
-     "note": "عالم كواكب وجيولوجيا في البعثة"
-    },
-    {
-     "with": "nina-oka",
-     "type": "friend",
-     "note": "طبيبة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -703,13 +590,7 @@
    "description": "أصغر أفراد طاقمها، وعيناها في صورتها الرسمية تنظران قليلًا إلى جانب.",
    "appearance": "امرأة في أوائل الثلاثينيات، ملامح آسيوية، شعر أسود قصير، نظرة جانبية فضولية، زي هندسي عملي.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "adam-martin",
-     "type": "friend",
-     "note": "مهندسة أنظمة في طاقمه"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -731,13 +612,7 @@
    "description": "منظم إلى حد الوسواس، يترك في ملفه خطة عمل مرتبة بندًا بندًا.",
    "appearance": "رجل في الأربعينيات، شعر داكن مبعثر، لحية خفيفة، نظارة ميدانية، دفتر ملاحظات وقلم في جيبه.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "adam-martin",
-     "type": "friend",
-     "note": "عالم كواكب وجيولوجيا في البعثة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -759,13 +634,7 @@
    "description": "ابتسامة كاملة لا تحاول ضبطها، وتحب الطبخ لأهلها قبل كل رحلة.",
    "appearance": "امرأة في أواخر الثلاثينيات، ملامح آسيوية، شعر مربوط، رداء طبي، تعبير دافئ.",
    "personality": null,
-   "relationships": [
-    {
-     "with": "adam-martin",
-     "type": "friend",
-     "note": "طبيبة"
-    }
-   ],
+   "relationships": [],
    "quotes": [],
    "firstAppearance": null,
    "spoilers": []
@@ -1492,91 +1361,19 @@
    "a": "irem",
    "b": "even",
    "type": "friend",
-   "note": "رفيقها الآلي منذ طفولتها"
+   "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
   },
   {
    "a": "irem",
    "b": "sareen",
    "type": "friend",
-   "note": "زميلتها في قسم الملاحة"
+   "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
   },
   {
    "a": "irem",
    "b": "salma",
-   "type": "friend",
-   "note": "زميلة دراسة في الملاحة المدارية"
-  },
-  {
-   "a": "irem",
-   "b": "lujain",
-   "type": "friend",
-   "note": "مراقبة أرضية، صوت الدار البيضاء"
-  },
-  {
-   "a": "irem",
-   "b": "adam-martin",
-   "type": "friend",
-   "note": "قائد مهمة برنامج نوفاريس"
-  },
-  {
-   "a": "irem",
-   "b": "mohamed",
-   "type": "friend",
-   "note": "من طاقم الرحلة"
-  },
-  {
-   "a": "irem",
-   "b": "rana",
-   "type": "friend",
-   "note": "مسؤولة الاتصال والبيانات"
-  },
-  {
-   "a": "irem",
-   "b": "jood",
-   "type": "friend",
-   "note": "عالمة معادن في البعثة"
-  },
-  {
-   "a": "irem",
-   "b": "shiraz",
-   "type": "friend",
-   "note": "طبيبة البعثة"
-  },
-  {
-   "a": "irem",
-   "b": "tia",
-   "type": "friend",
-   "note": "مهندسة أنظمة ومعدات"
-  },
-  {
-   "a": "irem",
-   "b": "leen",
-   "type": "friend",
-   "note": "متخصصة البيئة والكواكب"
-  },
-  {
-   "a": "adam-martin",
-   "b": "maya-kato",
-   "type": "friend",
-   "note": "مهندسة أنظمة في طاقمه"
-  },
-  {
-   "a": "adam-martin",
-   "b": "daniel-ruiz",
-   "type": "friend",
-   "note": "عالم كواكب وجيولوجيا في البعثة"
-  },
-  {
-   "a": "adam-martin",
-   "b": "nina-oka",
-   "type": "friend",
-   "note": "طبيبة"
-  },
-  {
-   "a": "sareen",
-   "b": "tia",
-   "type": "friend",
-   "note": "من فريق البرج"
+   "type": "rival",
+   "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
   }
  ]
 }
