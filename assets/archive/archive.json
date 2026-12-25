@@ -1,0 +1,1479 @@
+{
+ "meta": {
+  "title": "CHARACTER ARCHIVE",
+  "titleAr": "موسوعة الشخصيات",
+  "subtitle": "Three novels. Countless lives. One universe.",
+  "subtitleAr": "ثلاث روايات. حيوات لا تُحصى. عالم واحد.",
+  "count": 32
+ },
+ "novels": [
+  {
+   "id": "matha",
+   "title": "ماذا تنتظر؟",
+   "latin": "",
+   "genre": "حكاية إنسانية",
+   "accent": "#E0705A",
+   "order": 1,
+   "tagline": "أوساكا، وطوكيو، وسؤال لا مفرّ منه.",
+   "count": 9,
+   "chapters": [
+    {
+     "n": "—",
+     "title": "قبل أن تبدأ",
+     "page": 7
+    },
+    {
+     "n": "١",
+     "title": "ماذا تنتظر؟",
+     "page": 8
+    },
+    {
+     "n": "٢",
+     "title": "المدينة التي تركتها",
+     "page": 15
+    },
+    {
+     "n": "٣",
+     "title": "أول يوم في طوكيو",
+     "page": 21
+    },
+    {
+     "n": "٤",
+     "title": "شعور لا أعرف اسمه",
+     "page": 26
+    },
+    {
+     "n": "٥",
+     "title": "حين بدأت ألاحظها",
+     "page": 30
+    },
+    {
+     "n": "٦",
+     "title": "أشياء صغيرة لا ينساها أحد",
+     "page": 35
+    },
+    {
+     "n": "٧",
+     "title": "ما الذي أريده حقًّا؟",
+     "page": 39
+    },
+    {
+     "n": "٨",
+     "title": "صديق جديد",
+     "page": 43
+    },
+    {
+     "n": "٩",
+     "title": "الأسئلة التي لا أطرحها",
+     "page": 48
+    },
+    {
+     "n": "١٠",
+     "title": "محطة أخرى",
+     "page": 53
+    },
+    {
+     "n": "١١",
+     "title": "ميساكي",
+     "page": 57
+    },
+    {
+     "n": "١٢",
+     "title": "أشياء لم أقلها",
+     "page": 61
+    },
+    {
+     "n": "١٣",
+     "title": "الانتظار",
+     "page": 66
+    },
+    {
+     "n": "١٤",
+     "title": "حين بدأت أفهم",
+     "page": 70
+    },
+    {
+     "n": "١٥",
+     "title": "سايوري",
+     "page": 74
+    },
+    {
+     "n": "١٦",
+     "title": "القطار الذي لم أركبه",
+     "page": 79
+    },
+    {
+     "n": "١٧",
+     "title": "ليس ذنب أحد",
+     "page": 83
+    },
+    {
+     "n": "١٨",
+     "title": "أنا أيضًا كنت مخطئًا",
+     "page": 88
+    },
+    {
+     "n": "١٩",
+     "title": "النهاية التي لم أتوقعها",
+     "page": 93
+    },
+    {
+     "n": "٢٠",
+     "title": "الجواب",
+     "page": 97
+    },
+    {
+     "n": "٢١",
+     "title": "لم أعد أنتظر",
+     "page": 101
+    },
+    {
+     "n": "—",
+     "title": "بعد آخر قطار",
+     "page": 107
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "title": "Lost Horizon",
+   "latin": "LOST HORIZON",
+   "genre": "مغامرة وغموض",
+   "accent": "#D89A4E",
+   "order": 2,
+   "tagline": "صحراء تخفي كتابًا بلا عنوان.",
+   "count": 8,
+   "chapters": [
+    {
+     "n": "—",
+     "title": "الكتاب الذي بلا عنوان",
+     "page": 7
+    },
+    {
+     "n": "١",
+     "title": "غبار الزمن",
+     "page": 8
+    },
+    {
+     "n": "٢",
+     "title": "أسري الفراعنة",
+     "page": 13
+    },
+    {
+     "n": "٣",
+     "title": "ظلال في الصحراء",
+     "page": 19
+    },
+    {
+     "n": "٤",
+     "title": "طريق الأحجار المفقودة",
+     "page": 26
+    },
+    {
+     "n": "٥",
+     "title": "البوابة المظلمة",
+     "page": 37
+    },
+    {
+     "n": "٦",
+     "title": "عودة منكسرة",
+     "page": 42
+    },
+    {
+     "n": "—",
+     "title": "إلى الأفق التالي",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "id": "hayth",
+   "title": "حيث لا نصل",
+   "latin": "",
+   "genre": "خيال علمي",
+   "accent": "#7C86FF",
+   "order": 3,
+   "tagline": "رسالة تُرسل إلى المجهول.",
+   "count": 15,
+   "chapters": [
+    {
+     "n": "—",
+     "title": "مقدمة",
+     "page": 8
+    },
+    {
+     "n": "١",
+     "title": "الخامس والعشرون من يوليو",
+     "page": 9
+    },
+    {
+     "n": "٢",
+     "title": "ما لا يُقال",
+     "page": 18
+    },
+    {
+     "n": "٣",
+     "title": "الخبر",
+     "page": 28
+    },
+    {
+     "n": "٤",
+     "title": "ما سقط من السماء",
+     "page": 37
+    },
+    {
+     "n": "٥",
+     "title": "الملف",
+     "page": 49
+    },
+    {
+     "n": "٦",
+     "title": "أربعة أسماء",
+     "page": 60
+    },
+    {
+     "n": "٧",
+     "title": "الكوكب الذي لم يكن في الخرائط",
+     "page": 69
+    },
+    {
+     "n": "٨",
+     "title": "فيلاريس",
+     "page": 81
+    },
+    {
+     "n": "٩",
+     "title": "أرثون",
+     "page": 93
+    },
+    {
+     "n": "١٠",
+     "title": "ما لم يُكتب في السجل",
+     "page": 103
+    },
+    {
+     "n": "١١",
+     "title": "أحد عشر أسبوعًا",
+     "page": 117
+    },
+    {
+     "n": "١٢",
+     "title": "حيث لا نصل",
+     "page": 130
+    },
+    {
+     "n": "—",
+     "title": "خاتمة",
+     "page": 145
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "irem",
+   "name": "إيريم",
+   "novel": "hayth",
+   "title": "بطلة",
+   "age": null,
+   "role": "بطلة",
+   "image": "assets/archive/img/irem.jpg",
+   "imageSmall": "assets/archive/img/irem-sm.jpg",
+   "thumb": "assets/archive/img/irem-thumb.jpg",
+   "background": null,
+   "color": "#835230",
+   "color2": "#2D1C15",
+   "symbol": "إ",
+   "description": "فتاة مغربية هادئة من الدار البيضاء، تحب أن تفهم قبل أن تتكلم، وحلمها أن تصل إلى برج نوفاريس.",
+   "appearance": "امرأة في أواخر العشرينات، ملامح مغربية، شعر داكن مرفوع ببساطة، عينان هادئتان تراقبان أكثر مما تتكلمان، بدلة فضائية بيضاء، وعلامة مميزة: دفتر صغير لا تفارقها.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "even",
+     "type": "friend",
+     "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
+    },
+    {
+     "with": "sareen",
+     "type": "friend",
+     "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
+    },
+    {
+     "with": "salma",
+     "type": "rival",
+     "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "even",
+   "name": "إيفن",
+   "novel": "hayth",
+   "title": "روبوت",
+   "age": null,
+   "role": "روبوت",
+   "image": "assets/archive/img/even.jpg",
+   "imageSmall": "assets/archive/img/even-sm.jpg",
+   "thumb": "assets/archive/img/even-thumb.jpg",
+   "background": null,
+   "color": "#293C62",
+   "color2": "#0E152C",
+   "symbol": "إ",
+   "description": "رفيقها الآلي منذ طفولتها، صوته ثابت وعيناه الزرقاوان هما وجهه كله.",
+   "appearance": "روبوت بحجم طفل صغير، جسم معدني رمادي فاتح، وجه بلا ملامح إلا عينان مستديرتان من ضوء أزرق تخفت حين يفكر وتشتد حين يتكلم.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "irem",
+     "type": "friend",
+     "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "sareen",
+   "name": "سارين",
+   "novel": "hayth",
+   "title": "صديقة",
+   "age": null,
+   "role": "صديقة",
+   "image": "assets/archive/img/sareen.jpg",
+   "imageSmall": "assets/archive/img/sareen-sm.jpg",
+   "thumb": "assets/archive/img/sareen-thumb.jpg",
+   "background": null,
+   "color": "#734D38",
+   "color2": "#281A19",
+   "symbol": "س",
+   "description": "زميلتها في قسم الملاحة، سريعة الكلام والضحك، وتعرف كيف تنتظر صمتها دون أن تملأه.",
+   "appearance": "شابة في مطلع العشرينات، شعر مجعد قصير، ابتسامة واسعة وضحكة عالية، ملابس عملية وحقيبة على الظهر.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "irem",
+     "type": "friend",
+     "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "mohamed",
+   "name": "محمد",
+   "novel": "hayth",
+   "title": "مشغّل المركبة",
+   "age": null,
+   "role": "مشغّل المركبة",
+   "image": "assets/archive/img/mohamed.jpg",
+   "imageSmall": "assets/archive/img/mohamed-sm.jpg",
+   "thumb": "assets/archive/img/mohamed-thumb.jpg",
+   "background": null,
+   "color": "#374C6C",
+   "color2": "#131A30",
+   "symbol": "م",
+   "description": "شاب مرح من طاقم الرحلة، يعتذر عن تأخره وهو يضحك.",
+   "appearance": "شاب في أواخر العشرينات، بدلة رحلة نصف مغلقة، حقيبة مائلة على كتفه، شعر قصير مهمل، ابتسامة سريعة.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "rana",
+   "name": "رنا",
+   "novel": "hayth",
+   "title": "مسؤولة الاتصال والبيانات",
+   "age": null,
+   "role": "مسؤولة الاتصال والبيانات",
+   "image": "assets/archive/img/rana.jpg",
+   "imageSmall": "assets/archive/img/rana-sm.jpg",
+   "thumb": "assets/archive/img/rana-thumb.jpg",
+   "background": null,
+   "color": "#405474",
+   "color2": "#161D34",
+   "symbol": "ر",
+   "description": "دقيقة ومنتبهة، لا ترفع عينيها عن شاشتها إلا لضرورة.",
+   "appearance": "شابة نحيلة، شعر مربوط بعناية، عينان تتحركان بسرعة هادئة على الشاشة، جهاز لوحي في يدها.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "jood",
+   "name": "جود",
+   "novel": "hayth",
+   "title": "عالمة معادن",
+   "age": null,
+   "role": "عالمة معادن",
+   "image": "assets/archive/img/jood.jpg",
+   "imageSmall": "assets/archive/img/jood-sm.jpg",
+   "thumb": "assets/archive/img/jood-thumb.jpg",
+   "background": null,
+   "color": "#87522D",
+   "color2": "#2F1C14",
+   "symbol": "ج",
+   "description": "متحمسة للعينات، لا تنام حين تدور فكرة في رأسها.",
+   "appearance": "شابة في الثلاثينيات، معطف مختبر، شعر قصير، نظرة مشتعلة عند الحديث عن المعدن الذي تعمل عليه.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "shiraz",
+   "name": "شيراز",
+   "novel": "hayth",
+   "title": "طبيبة",
+   "age": null,
+   "role": "طبيبة",
+   "image": "assets/archive/img/shiraz.jpg",
+   "imageSmall": "assets/archive/img/shiraz-sm.jpg",
+   "thumb": "assets/archive/img/shiraz-thumb.jpg",
+   "background": null,
+   "color": "#5B3D26",
+   "color2": "#1F1511",
+   "symbol": "ش",
+   "description": "هادئة، ابتسامتها صغيرة، ونظرتها تقرأ حالة من أمامها قبل أن يسلم عليها.",
+   "appearance": "امرأة في الأربعينيات، رداء طبي أبيض، شعر مربوط بإحكام، ملامح هادئة، ابتسامة خفيفة لا تفارقها.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "tia",
+   "name": "تيا",
+   "novel": "hayth",
+   "title": "مهندسة أنظمة ومعدات",
+   "age": null,
+   "role": "مهندسة أنظمة ومعدات",
+   "image": "assets/archive/img/tia.jpg",
+   "imageSmall": "assets/archive/img/tia-sm.jpg",
+   "thumb": "assets/archive/img/tia-thumb.jpg",
+   "background": null,
+   "color": "#465872",
+   "color2": "#181E33",
+   "symbol": "ت",
+   "description": "تحب أن تصلح كل شيء، وتدخل وفي يدها منديل ملطخ بالزيت.",
+   "appearance": "شابة في الثلاثينيات، أفرول عمل رمادي، حزام أدوات، أكمام مرفوعة، يدها أبدًا ليست نظيفة تمامًا.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "leen",
+   "name": "لين",
+   "novel": "hayth",
+   "title": "متخصصة البيئة والكواكب",
+   "age": null,
+   "role": "متخصصة البيئة والكواكب",
+   "image": "assets/archive/img/leen.jpg",
+   "imageSmall": "assets/archive/img/leen-sm.jpg",
+   "thumb": "assets/archive/img/leen-thumb.jpg",
+   "background": null,
+   "color": "#5979A5",
+   "color2": "#1F2A4A",
+   "symbol": "ل",
+   "description": "أهدأ من جود بكثير، وعيناها تقرآن الغلاف الجوي كما تقرأ صفحة.",
+   "appearance": "امرأة في الثلاثينيات، ملامح رقيقة، شعر طويل مرفوع، نظرة تتحرك في كل اتجاه، ملابس بسيطة بلون بارد.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "lujain",
+   "name": "لجين",
+   "novel": "hayth",
+   "title": "مراقبة أرضية",
+   "age": null,
+   "role": "مراقبة أرضية",
+   "image": "assets/archive/img/lujain.jpg",
+   "imageSmall": "assets/archive/img/lujain-sm.jpg",
+   "thumb": "assets/archive/img/lujain-thumb.jpg",
+   "background": null,
+   "color": "#082C43",
+   "color2": "#020F1E",
+   "symbol": "ل",
+   "description": "صوت دافئ من غرفة التحكم في الدار البيضاء يرافق الرحلة يومًا بيوم.",
+   "appearance": "امرأة في الثلاثينيات، سماعة رأس، خلفها شاشات المركز، شعر مرتب، تعبير مطمئن.",
+   "personality": null,
+   "relationships": [],
+   "quotes": [
+    {
+     "text": "نحن هنا، ولن نذهب إلى أي مكان.",
+     "ref": "من الفصل الثامن"
+    }
+   ],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "salma",
+   "name": "سلمى",
+   "novel": "hayth",
+   "title": "زميلة دراسة",
+   "age": null,
+   "role": "زميلة دراسة",
+   "image": "assets/archive/img/salma.jpg",
+   "imageSmall": "assets/archive/img/salma-sm.jpg",
+   "thumb": "assets/archive/img/salma-thumb.jpg",
+   "background": null,
+   "color": "#82494B",
+   "color2": "#2D1921",
+   "symbol": "س",
+   "description": "زميلتها في مقرر الملاحة المدارية، سريعة الكلام والضحك، تجلس بجوارها دون أن تستأذن.",
+   "appearance": "فتاة في العشرينات، شعر مفتوح، ابتسامة جاهزة، كتب ودفاتر محشورة تحت ذراعها.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "irem",
+     "type": "rival",
+     "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "adam-martin",
+   "name": "آدم مارتن",
+   "novel": "hayth",
+   "title": "قائد",
+   "age": null,
+   "role": "قائد",
+   "image": "assets/archive/img/adam-martin.jpg",
+   "imageSmall": "assets/archive/img/adam-martin-sm.jpg",
+   "thumb": "assets/archive/img/adam-martin-thumb.jpg",
+   "background": null,
+   "color": "#A46F4D",
+   "color2": "#392622",
+   "symbol": "آ",
+   "description": "قائد مهمة في برنامج نوفاريس، نعرفه من ملفاته ورسائله.",
+   "appearance": "رجل في منتصف الأربعينيات، كتفان مستقيمان، شعر قصير مشطوب بالشيب، ابتسامة صغيرة مضبوطة، زي قائد رسمي.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "maya-kato",
+   "name": "مايا كاتو",
+   "novel": "hayth",
+   "title": "مهندسة أنظمة",
+   "age": null,
+   "role": "مهندسة أنظمة",
+   "image": "assets/archive/img/maya-kato.jpg",
+   "imageSmall": "assets/archive/img/maya-kato-sm.jpg",
+   "thumb": "assets/archive/img/maya-kato-thumb.jpg",
+   "background": null,
+   "color": "#345668",
+   "color2": "#121E2E",
+   "symbol": "م",
+   "description": "أصغر أفراد طاقمها، وعيناها في صورتها الرسمية تنظران قليلًا إلى جانب.",
+   "appearance": "امرأة في أوائل الثلاثينيات، ملامح آسيوية، شعر أسود قصير، نظرة جانبية فضولية، زي هندسي عملي.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "daniel-ruiz",
+   "name": "دانيال رويز",
+   "novel": "hayth",
+   "title": "عالم كواكب وجيولوجيا",
+   "age": null,
+   "role": "عالم كواكب وجيولوجيا",
+   "image": "assets/archive/img/daniel-ruiz.jpg",
+   "imageSmall": "assets/archive/img/daniel-ruiz-sm.jpg",
+   "thumb": "assets/archive/img/daniel-ruiz-thumb.jpg",
+   "background": null,
+   "color": "#9D612E",
+   "color2": "#362114",
+   "symbol": "د",
+   "description": "منظم إلى حد الوسواس، يترك في ملفه خطة عمل مرتبة بندًا بندًا.",
+   "appearance": "رجل في الأربعينيات، شعر داكن مبعثر، لحية خفيفة، نظارة ميدانية، دفتر ملاحظات وقلم في جيبه.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "nina-oka",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "nina-oka",
+   "name": "نينا أوكا",
+   "novel": "hayth",
+   "title": "طبيبة",
+   "age": null,
+   "role": "طبيبة",
+   "image": "assets/archive/img/nina-oka.jpg",
+   "imageSmall": "assets/archive/img/nina-oka-sm.jpg",
+   "thumb": "assets/archive/img/nina-oka-thumb.jpg",
+   "background": null,
+   "color": "#945C3D",
+   "color2": "#33201B",
+   "symbol": "ن",
+   "description": "ابتسامة كاملة لا تحاول ضبطها، وتحب الطبخ لأهلها قبل كل رحلة.",
+   "appearance": "امرأة في أواخر الثلاثينيات، ملامح آسيوية، شعر مربوط، رداء طبي، تعبير دافئ.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "adam-martin",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "maya-kato",
+     "type": "friend",
+     "note": "أصدقاء"
+    },
+    {
+     "with": "daniel-ruiz",
+     "type": "friend",
+     "note": "أصدقاء"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "adam",
+   "name": "آدم",
+   "novel": "lost",
+   "title": "بطل / أخ",
+   "age": null,
+   "role": "بطل / أخ",
+   "image": "assets/archive/img/adam.jpg",
+   "imageSmall": "assets/archive/img/adam-sm.jpg",
+   "thumb": "assets/archive/img/adam-thumb.jpg",
+   "background": null,
+   "color": "#47586F",
+   "color2": "#181E31",
+   "symbol": "آ",
+   "description": "أحد التوأمين، العقل المفكر: هادئ، يحلل ويتروى ويحسب خطواته قبل أن يخطوها.",
+   "appearance": "صبي في نحو الثانية عشرة (العمر غير محدد في الكتاب)، قميص مدرسي، شعر أسود قصير مرتب، عينان هادئتان، يحمل حقيبة جلدية.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "omar",
+     "type": "family",
+     "note": "توأمان"
+    },
+    {
+     "with": "ankh",
+     "type": "mystery",
+     "note": "حارس الكتاب ومرشده"
+    },
+    {
+     "with": "sakar",
+     "type": "rival",
+     "note": "خصم"
+    },
+    {
+     "with": "ahmed",
+     "type": "friend",
+     "note": "صديق وعقل الفريق"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "omar",
+   "name": "عمر",
+   "novel": "lost",
+   "title": "بطل / أخ",
+   "age": null,
+   "role": "بطل / أخ",
+   "image": "assets/archive/img/omar.jpg",
+   "imageSmall": "assets/archive/img/omar-sm.jpg",
+   "thumb": "assets/archive/img/omar-thumb.jpg",
+   "background": null,
+   "color": "#85552F",
+   "color2": "#2E1D15",
+   "symbol": "ع",
+   "description": "التوأم الآخر: شعلة حماس واندفاع، يبتسم في وجه الخطر ويسير خلف فضوله بلا تردد.",
+   "appearance": "صبي في مثل عمر آدم، نفس الملامح، قميص مدرسي مفتوح الياقة، شعر مبعثر من الجري، ابتسامة عريضة دائمة.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "adam",
+     "type": "family",
+     "note": "توأمان"
+    },
+    {
+     "with": "ankh",
+     "type": "mystery",
+     "note": "حارس الكتاب ومرشده"
+    },
+    {
+     "with": "ahmed",
+     "type": "friend",
+     "note": "صديق وعقل الفريق"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "ankh",
+   "name": "عنخ",
+   "novel": "lost",
+   "title": "حارس / مرشد",
+   "age": null,
+   "role": "حارس / مرشد",
+   "image": "assets/archive/img/ankh.jpg",
+   "imageSmall": "assets/archive/img/ankh-sm.jpg",
+   "thumb": "assets/archive/img/ankh-thumb.jpg",
+   "background": null,
+   "color": "#6E4C35",
+   "color2": "#261A17",
+   "symbol": "ع",
+   "description": "آخر حراس الكتاب المقدس وكاتب أسراره، رجل من زمن آخر يتحدث لغتهما.",
+   "appearance": "رجل طويل مهيب، رداء داكن طويل يشبه العباءة، شعر مسترسل مختلط بالشيب، ملامح قوية، عينان تحملان حكمة قديمة غريبة.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "adam",
+     "type": "mystery",
+     "note": "حارس الكتاب ومرشده"
+    },
+    {
+     "with": "omar",
+     "type": "mystery",
+     "note": "حارس الكتاب ومرشده"
+    },
+    {
+     "with": "sakar",
+     "type": "rival",
+     "note": "الظلام الذي يسعى خلف الكتاب"
+    },
+    {
+     "with": "tara",
+     "type": "mystery",
+     "note": "حفيدة صاحب الكتاب، والكتاب في حراسة عنخ"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "sakar",
+   "name": "سكار",
+   "novel": "lost",
+   "title": "خصم",
+   "age": null,
+   "role": "خصم",
+   "image": "assets/archive/img/sakar.jpg",
+   "imageSmall": "assets/archive/img/sakar-sm.jpg",
+   "thumb": "assets/archive/img/sakar-thumb.jpg",
+   "background": null,
+   "color": "#434D5C",
+   "color2": "#171A29",
+   "symbol": "س",
+   "description": "ظلام متنقل عبر العصور يسعى خلف الكتاب، قلب قسا حتى صار كالحجر.",
+   "appearance": "رجل يغطي رأسه غطاء أسود، عينان باردتان تلمعان من تحته، صوت أجش، عصا خشبية سوداء في رأسها حجر رمادي مطفأ، يمتطي حصانًا أسود.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "ankh",
+     "type": "rival",
+     "note": "الظلام الذي يسعى خلف الكتاب"
+    },
+    {
+     "with": "adam",
+     "type": "rival",
+     "note": "خصم"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "tara",
+   "name": "تارا",
+   "novel": "lost",
+   "title": "حفيدة",
+   "age": null,
+   "role": "حفيدة",
+   "image": "assets/archive/img/tara.jpg",
+   "imageSmall": "assets/archive/img/tara-sm.jpg",
+   "thumb": "assets/archive/img/tara-thumb.jpg",
+   "background": null,
+   "color": "#773A1F",
+   "color2": "#29140D",
+   "symbol": "ت",
+   "description": "حفيدة الشيخ صاحب الكتاب، فتاة في مقتبل العمر، عيناها تلمعان بذكاء حاد وفضول لا ينتهي.",
+   "appearance": "فتاة في نحو السادسة عشرة (تقدير)، شعر داكن طويل، عينان واسعتان لامعتان، ملابس بسيطة، تجلس القرفصاء على سجادة شرقية.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "nadeem",
+     "type": "family",
+     "note": "أخوها الأكبر"
+    },
+    {
+     "with": "ankh",
+     "type": "mystery",
+     "note": "حفيدة صاحب الكتاب، والكتاب في حراسة عنخ"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "nadeem",
+   "name": "نديم",
+   "novel": "lost",
+   "title": "أخ",
+   "age": null,
+   "role": "أخ",
+   "image": "assets/archive/img/nadeem.jpg",
+   "imageSmall": "assets/archive/img/nadeem-sm.jpg",
+   "thumb": "assets/archive/img/nadeem-thumb.jpg",
+   "background": null,
+   "color": "#67412A",
+   "color2": "#241612",
+   "symbol": "ن",
+   "description": "أخوها الأكبر، صامت على بعد خطوات، عينه لا تفارقها.",
+   "appearance": "شاب في أوائل العشرينيات، ملابس هادئة داكنة، وقفة ساكنة، نظرة حارسة، يبقى دائمًا عند حافة الغرفة.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "tara",
+     "type": "family",
+     "note": "أخوها الأكبر"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "ahmed",
+   "name": "أحمد",
+   "novel": "lost",
+   "title": "صديق / عقل الفريق",
+   "age": null,
+   "role": "صديق / عقل الفريق",
+   "image": "assets/archive/img/ahmed.jpg",
+   "imageSmall": "assets/archive/img/ahmed-sm.jpg",
+   "thumb": "assets/archive/img/ahmed-thumb.jpg",
+   "background": null,
+   "color": "#375658",
+   "color2": "#131E27",
+   "symbol": "أ",
+   "description": "أحد الأخوين اللذين يحلان الألغاز ويترجمان الرموز، عقل الفريق وبوصلته من بعيد.",
+   "appearance": "صبي في نحو الخامسة عشرة (تقدير)، نظارة، دفتر ألغاز، قلم خلف أذنه، تعبير مركّز.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "sara",
+     "type": "family",
+     "note": "أخته ورفيقته في حل المعمّى"
+    },
+    {
+     "with": "adam",
+     "type": "friend",
+     "note": "صديق وعقل الفريق"
+    },
+    {
+     "with": "omar",
+     "type": "friend",
+     "note": "صديق وعقل الفريق"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "sara",
+   "name": "سارة",
+   "novel": "lost",
+   "title": "صديقة / عقل الفريق",
+   "age": null,
+   "role": "صديقة / عقل الفريق",
+   "image": "assets/archive/img/sara.jpg",
+   "imageSmall": "assets/archive/img/sara-sm.jpg",
+   "thumb": "assets/archive/img/sara-thumb.jpg",
+   "background": null,
+   "color": "#344F55",
+   "color2": "#121B26",
+   "symbol": "س",
+   "description": "أخته ورفيقته في حل المعميات والرموز، لا يُشق لهما غبار.",
+   "appearance": "فتاة في مثل عمر أحمد، شعر مربوط بإحكام، دفتر رموز بين يديها، نظرة سريعة دقيقة.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "ahmed",
+     "type": "family",
+     "note": "أخته ورفيقته في حل المعمّى"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "haruto",
+   "name": "هاروتو",
+   "novel": "matha",
+   "title": "بطل",
+   "age": null,
+   "role": "بطل",
+   "image": "assets/archive/img/haruto.jpg",
+   "imageSmall": "assets/archive/img/haruto-sm.jpg",
+   "thumb": "assets/archive/img/haruto-thumb.jpg",
+   "background": null,
+   "color": "#2B4163",
+   "color2": "#0F162C",
+   "symbol": "ه",
+   "description": "فتى في السادسة عشرة، هادئ وكتوم، يفكر كثيرًا قبل أن يتكلم، انتقل مع أسرته من أوساكا إلى طوكيو.",
+   "appearance": "فتى في السادسة عشرة، زي مدرسي ياباني داكن، شعر أسود مرتب، نظرة شاردة نحو النافذة، حقيبة مدرسية على كتف واحد.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "aiko",
+     "type": "friend",
+     "note": "زميلته في الصف"
+    },
+    {
+     "with": "kaito",
+     "type": "friend",
+     "note": "أول صديق حقيقي له"
+    },
+    {
+     "with": "misaki",
+     "type": "friend",
+     "note": "زميلته في الصف"
+    },
+    {
+     "with": "sayori",
+     "type": "friend",
+     "note": "معلّمته في المدرسة"
+    },
+    {
+     "with": "hina",
+     "type": "family",
+     "note": "ابنة خالته، تعيش معهم"
+    },
+    {
+     "with": "nanami",
+     "type": "family",
+     "note": "أمه"
+    },
+    {
+     "with": "takiro",
+     "type": "family",
+     "note": "أبوه"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "قلتِ لي أن أكفّ عن هذا العبث. وكنتِ محقّة. شكرًا لك.",
+     "ref": "الإهداء — هاروتو"
+    }
+   ],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "aiko",
+   "name": "آيكو",
+   "novel": "matha",
+   "title": "زميلة",
+   "age": null,
+   "role": "زميلة",
+   "image": "assets/archive/img/aiko.jpg",
+   "imageSmall": "assets/archive/img/aiko-sm.jpg",
+   "thumb": "assets/archive/img/aiko-thumb.jpg",
+   "background": null,
+   "color": "#7B4D36",
+   "color2": "#2B1A18",
+   "symbol": "آ",
+   "description": "زميلة له في الصف، يلاحظها أكثر مما ينبغي، وضحكتها تصل قبله.",
+   "appearance": "فتاة في السادسة عشرة، شعر طويل مفتوح، ابتسامة سهلة، زي مدرسي، تحيط بها صديقاتها دائمًا.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "friend",
+     "note": "زميلته في الصف"
+    },
+    {
+     "with": "misaki",
+     "type": "friend",
+     "note": "زميلتان في الصف"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "misaki",
+   "name": "ميساكي",
+   "novel": "matha",
+   "title": "زميلة",
+   "age": null,
+   "role": "زميلة",
+   "image": "assets/archive/img/misaki.jpg",
+   "imageSmall": "assets/archive/img/misaki-sm.jpg",
+   "thumb": "assets/archive/img/misaki-thumb.jpg",
+   "background": null,
+   "color": "#656D92",
+   "color2": "#232641",
+   "symbol": "م",
+   "description": "طالبة منتقلة إلى طوكيو، خجولة وكتومة مثل هاروتو، تحمل حقيبتها بكلتا يديها كأنها تحاول أن تصغّر وجودها.",
+   "appearance": "فتاة في السادسة عشرة، شعر أسود يصل إلى كتفيها، عينان تتحركان بحذر بين الوجوه، زي مدرسي، حقيبة بكلتا يديها.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "friend",
+     "note": "زميلته في الصف"
+    },
+    {
+     "with": "aiko",
+     "type": "friend",
+     "note": "زميلتان في الصف"
+    },
+    {
+     "with": "sayori",
+     "type": "friend",
+     "note": "من مدرسته"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "kaito",
+   "name": "كايتو",
+   "novel": "matha",
+   "title": "صديق",
+   "age": null,
+   "role": "صديق",
+   "image": "assets/archive/img/kaito.jpg",
+   "imageSmall": "assets/archive/img/kaito-sm.jpg",
+   "thumb": "assets/archive/img/kaito-thumb.jpg",
+   "background": null,
+   "color": "#785A40",
+   "color2": "#2A1F1C",
+   "symbol": "ك",
+   "description": "أول صديق حقيقي لهاروتو، ثرثار وودود، عكس هاروتو تمامًا.",
+   "appearance": "فتى في السادسة عشرة، ابتسامة بسيطة تجعله يبدو شخصًا عاديًا مريحًا، شعر قصير مبعثر، زي مدرسي مفتوح، علبة عصير في يده.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "friend",
+     "note": "أول صديق حقيقي له"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "sayori",
+   "name": "سايوري",
+   "novel": "matha",
+   "title": "معلّمة",
+   "age": null,
+   "role": "معلّمة",
+   "image": "assets/archive/img/sayori.jpg",
+   "imageSmall": "assets/archive/img/sayori-sm.jpg",
+   "thumb": "assets/archive/img/sayori-thumb.jpg",
+   "background": null,
+   "color": "#505B70",
+   "color2": "#1C1F32",
+   "symbol": "س",
+   "description": "معلّمة في مدرسته، في منتصف العشرينات، نظرتها بلا فضول ولا شفقة ولا حكم مسبق.",
+   "appearance": "امرأة في منتصف العشرينات، ملامح هادئة، شعر مرتب، ملابس عمل بسيطة، ملف بيدها، تجلس خلف مكتب صغير.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "friend",
+     "note": "معلّمته في المدرسة"
+    },
+    {
+     "with": "misaki",
+     "type": "friend",
+     "note": "من مدرسته"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "hina",
+   "name": "هينا",
+   "novel": "matha",
+   "title": "ابنة الخالة",
+   "age": null,
+   "role": "ابنة الخالة",
+   "image": "assets/archive/img/hina.jpg",
+   "imageSmall": "assets/archive/img/hina-sm.jpg",
+   "thumb": "assets/archive/img/hina-thumb.jpg",
+   "background": null,
+   "color": "#775537",
+   "color2": "#291D18",
+   "symbol": "ه",
+   "description": "ابنة خالته، تعيش معهم في البيت، تقول ما تفكر فيه مباشرة وتفهم صمته الذي لا يستطيع شرحه.",
+   "appearance": "فتاة في نحو السابعة عشرة (تقدير)، شعر مفتوح، ابتسامة سريعة، ملابس بيت مريحة، كتاب أو كوب شاي في يدها.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "family",
+     "note": "ابنة خالته، تعيش معهم"
+    },
+    {
+     "with": "rin",
+     "type": "friend",
+     "note": "صديقتها"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "rin",
+   "name": "رين",
+   "novel": "matha",
+   "title": "صديقة",
+   "age": null,
+   "role": "صديقة",
+   "image": "assets/archive/img/rin.jpg",
+   "imageSmall": "assets/archive/img/rin-sm.jpg",
+   "thumb": "assets/archive/img/rin-thumb.jpg",
+   "background": null,
+   "color": "#61708B",
+   "color2": "#21273E",
+   "symbol": "ر",
+   "description": "صديقة هينا، هادئة وصريحة، تستمع حتى النهاية ثم تقول ما تراه بلا مجاملة.",
+   "appearance": "فتاة في نحو السابعة عشرة (تقدير)، شعر قصير، نظرة مباشرة، مقعد مقهى صغير، تعبير مصغٍ.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "hina",
+     "type": "friend",
+     "note": "صديقتها"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "nanami",
+   "name": "نانامي",
+   "novel": "matha",
+   "title": "أم",
+   "age": null,
+   "role": "أم",
+   "image": "assets/archive/img/nanami.jpg",
+   "imageSmall": "assets/archive/img/nanami-sm.jpg",
+   "thumb": "assets/archive/img/nanami-thumb.jpg",
+   "background": null,
+   "color": "#775938",
+   "color2": "#291F19",
+   "symbol": "ن",
+   "description": "أمه، دافئة وتعرف هدوءه جيدًا، تعرف أن صمته لا يعني أنه لا يشعر.",
+   "appearance": "امرأة في الأربعينيات، ملامح يابانية هادئة، شعر مربوط، مريلة مطبخ، تعبير حنون.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "family",
+     "note": "أمه"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  },
+  {
+   "id": "takiro",
+   "name": "تاكيرو",
+   "novel": "matha",
+   "title": "أب",
+   "age": null,
+   "role": "أب",
+   "image": "assets/archive/img/takiro.jpg",
+   "imageSmall": "assets/archive/img/takiro-sm.jpg",
+   "thumb": "assets/archive/img/takiro-thumb.jpg",
+   "background": null,
+   "color": "#475674",
+   "color2": "#181E34",
+   "symbol": "ت",
+   "description": "أبوه، رجل هادئ قليل الكلام، يقرأ أوراقه قبل العمل، وعمله هو ما نقل الأسرة إلى طوكيو.",
+   "appearance": "رجل في الأربعينيات، قميص عمل، نظارة قراءة، أوراق بين يديه، تعبير جاد وحنون في الوقت نفسه.",
+   "personality": null,
+   "relationships": [
+    {
+     "with": "haruto",
+     "type": "family",
+     "note": "أبوه"
+    }
+   ],
+   "quotes": [],
+   "firstAppearance": null,
+   "spoilers": []
+  }
+ ],
+ "relationships": [
+  {
+   "a": "haruto",
+   "b": "aiko",
+   "type": "friend",
+   "note": "زميلته في الصف"
+  },
+  {
+   "a": "haruto",
+   "b": "kaito",
+   "type": "friend",
+   "note": "أول صديق حقيقي له"
+  },
+  {
+   "a": "haruto",
+   "b": "misaki",
+   "type": "friend",
+   "note": "زميلته في الصف"
+  },
+  {
+   "a": "haruto",
+   "b": "sayori",
+   "type": "friend",
+   "note": "معلّمته في المدرسة"
+  },
+  {
+   "a": "haruto",
+   "b": "hina",
+   "type": "family",
+   "note": "ابنة خالته، تعيش معهم"
+  },
+  {
+   "a": "haruto",
+   "b": "nanami",
+   "type": "family",
+   "note": "أمه"
+  },
+  {
+   "a": "haruto",
+   "b": "takiro",
+   "type": "family",
+   "note": "أبوه"
+  },
+  {
+   "a": "hina",
+   "b": "rin",
+   "type": "friend",
+   "note": "صديقتها"
+  },
+  {
+   "a": "aiko",
+   "b": "misaki",
+   "type": "friend",
+   "note": "زميلتان في الصف"
+  },
+  {
+   "a": "sayori",
+   "b": "misaki",
+   "type": "friend",
+   "note": "من مدرسته"
+  },
+  {
+   "a": "adam",
+   "b": "omar",
+   "type": "family",
+   "note": "توأمان"
+  },
+  {
+   "a": "tara",
+   "b": "nadeem",
+   "type": "family",
+   "note": "أخوها الأكبر"
+  },
+  {
+   "a": "ahmed",
+   "b": "sara",
+   "type": "family",
+   "note": "أخته ورفيقته في حل المعمّى"
+  },
+  {
+   "a": "adam",
+   "b": "ankh",
+   "type": "mystery",
+   "note": "حارس الكتاب ومرشده"
+  },
+  {
+   "a": "omar",
+   "b": "ankh",
+   "type": "mystery",
+   "note": "حارس الكتاب ومرشده"
+  },
+  {
+   "a": "sakar",
+   "b": "ankh",
+   "type": "rival",
+   "note": "الظلام الذي يسعى خلف الكتاب"
+  },
+  {
+   "a": "sakar",
+   "b": "adam",
+   "type": "rival",
+   "note": "خصم"
+  },
+  {
+   "a": "tara",
+   "b": "ankh",
+   "type": "mystery",
+   "note": "حفيدة صاحب الكتاب، والكتاب في حراسة عنخ"
+  },
+  {
+   "a": "adam",
+   "b": "ahmed",
+   "type": "friend",
+   "note": "صديق وعقل الفريق"
+  },
+  {
+   "a": "omar",
+   "b": "ahmed",
+   "type": "friend",
+   "note": "صديق وعقل الفريق"
+  },
+  {
+   "a": "irem",
+   "b": "even",
+   "type": "friend",
+   "note": "رفيقها الآلي منذ الطفولة؛ لا تذكر اليوم الذي دخل فيه حياتها، وهو الباب الوحيد الذي تخرج منه من وحدتها"
+  },
+  {
+   "a": "irem",
+   "b": "sareen",
+   "type": "friend",
+   "note": "لم تصبح صديقتها في يوم واحد؛ حدث الأمر ببطء"
+  },
+  {
+   "a": "irem",
+   "b": "salma",
+   "type": "rival",
+   "note": "زميلتها في مقرر الملاحة المدارية؛ عرضت فكرتها أمام اللجنة دون ذكر اسمها، ثم اعتذرت وبقيت المسافة"
+  },
+  {
+   "a": "adam-martin",
+   "b": "maya-kato",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "adam-martin",
+   "b": "daniel-ruiz",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "adam-martin",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "maya-kato",
+   "b": "daniel-ruiz",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "maya-kato",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
+  },
+  {
+   "a": "daniel-ruiz",
+   "b": "nina-oka",
+   "type": "friend",
+   "note": "أصدقاء"
+  }
+ ]
+}
