@@ -253,12 +253,34 @@
       setTimeout(function () {
         if (getComputedStyle(firstImg).opacity === "0") firstImg.style.opacity = "1";
       }, 700);
+      /* لو الصورة وقعت (نت قطع/ملف ناقص) نخفي المكسور ونعرض الشعار بدله */
+      firstImg.addEventListener("error", function () {
+        firstImg.style.visibility = "hidden";
+        var st = ROOT.querySelector(".arch-stage");
+        if (st) st.classList.add("arch-stage--noart");
+      });
     }
+    /* تحميل الشخصية اللي قبل واللي بعد قبل ما تتطلب */
+    preloadNeighbours(c);
     var st0 = ROOT.querySelector(".arch-stage");
     if (st0) st0.style.setProperty("--art-img", 'url("/' + c.image + '")');
     document.body.classList.add("arch-roster-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
+  }
+
+  function preloadNeighbours(c) {
+    if (!c) return;
+    var l = charsOf(c.novel);
+    var i = l.indexOf(c);
+    if (i < 0) return;
+    [i - 1, i + 1].forEach(function (k) {
+      var n = l[(k + l.length) % l.length];
+      if (!n || n.id === c.id) return;
+      var im = new Image();
+      im.decoding = "async";
+      im.src = n.imageSmall;
+    });
   }
 
   var swapToken = 0;
@@ -274,6 +296,7 @@
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
     next.src = c.image;
+    preloadNeighbours(c);
     var apply = function () {
       if (token !== swapToken) return; /* اختيار أحدث بس هو اللي بيوصل للشاشة */
       img.srcset = c.imageSmall + " 420w, " + c.image + " 900w";
