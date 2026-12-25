@@ -254,6 +254,8 @@
         if (getComputedStyle(firstImg).opacity === "0") firstImg.style.opacity = "1";
       }, 700);
     }
+    var st0 = ROOT.querySelector(".arch-stage");
+    if (st0) st0.style.setProperty("--art-img", 'url("/' + c.image + '")');
     document.body.classList.add("arch-roster-on");
     document.title = c.name + " — " + novel.title;
     window.scrollTo(0, 0);
@@ -267,6 +269,7 @@
     if (!stage) return;
     var token = ++swapToken;
     stage.style.setProperty("--cc", c.color);
+    stage.style.setProperty("--art-img", 'url("/' + c.image + '")');
     var img = stage.querySelector(".arch-stage__art img");
     var emblem = stage.querySelector(".arch-stage__emblem");
     var next = new Image();
