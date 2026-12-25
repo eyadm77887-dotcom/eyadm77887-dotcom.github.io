@@ -600,7 +600,7 @@
           '<circle class="ring" r="' + rr.out + '" stroke="' + c.color + '"></circle>' +
           '<clipPath id="mclip-' + id + '"><circle r="' + rr.img + '"></circle></clipPath>' +
           '<image href="' + c.thumb + '" x="-' + rr.img + '" y="-' + rr.img + '" width="' + rr.img * 2 + '" height="' + rr.img * 2 +
-            '" clip-path="url(#mclip-' + id + ')" preserveAspectRatio="xMidYMid slice"></image>' +
+            '" clip-path="url(#mclip-' + id + ')" preserveAspectRatio="xMidYMin slice"></image>' +
           '<text y="' + (rr.out + 32 * S) + '" style="font-size:' + Math.round((mode === "overview" ? 27 : 30) * S) + 'px">' + esc(c.name) + "</text>" +
         "</g>";
       });

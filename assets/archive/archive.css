@@ -277,7 +277,7 @@
   border: 1px solid var(--line-soft); background: #0B1018;
   transition: border-color .3s, transform .3s var(--arch-ease), box-shadow .3s;
 }
-.arch-chip__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch-chip__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transform: scale(1.12); transform-origin: 50% 8%; }
 .arch-chip__n { display: block; font-size: .7rem; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .arch-chip[aria-current="true"] .arch-chip__ph {
   border-color: color-mix(in srgb, var(--cc, #888) 85%, #fff); transform: translateY(-3px);
@@ -573,7 +573,7 @@
 }
 .arch-pcard:active { transform: scale(.98); }
 .arch-pcard__ph { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #0B1018; border: 1px solid var(--line-soft); }
-.arch-pcard__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.arch-pcard__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.1); transform-origin: 50% 8%; }
 .arch-pcard__n { font-family: var(--font-body); font-size: .82rem; margin-top: 4px; }
 .arch-pcard__r { font-size: .68rem; color: var(--gold-soft); }
 .arch-pcard__nov { font-size: .64rem; color: var(--muted); }
@@ -668,14 +668,15 @@
     transform: scale(1.06);
   }
   /* [width][height] في style.css بيحط height:auto لأي صورة بأبعاد — لازم نغلبه */
+  /* كادر على الوش والشعر: الصورة أطول من الصندوق فبيبان أعلاها (الراس كاملة) والباقي بيتقص من تحت */
   .arch-stage__art img[width][height] {
-    inset: 12px 0 auto 0; height: calc(100% - 24px); width: 100%;
-    object-fit: contain; object-position: center top;
+    inset: 0 0 auto 0; height: 172%; width: 100%;
+    object-fit: cover; object-position: center top;
   }
 }
 @media (max-width: 699px) {
   .arch-hero { min-height: 0; height: clamp(260px, 45svh, 520px); }
-  .arch-hero__bg[width][height] { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+  .arch-hero__bg[width][height] { inset: 0 0 auto 0; width: 100%; height: 172%; object-fit: cover; object-position: center top; }
 }
 
 /* الموبايل: زر «افتح الملف الكامل» يظهر فوق الطية قبل شريط الشخصيات */
